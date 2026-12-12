@@ -5,6 +5,7 @@ import Footer from './sections/Footer.jsx';
 import { BotonWhatsapp } from './sections/ui.jsx';
 import Panel from './editor/Panel.jsx';
 import { usarConfig } from './editor/usarConfig.js';
+import { usarRevelar } from './revelar.js';
 
 // false para la versión que se publica: el cliente ve la página sin el panel.
 const MOSTRAR_PANEL = true;
@@ -12,6 +13,7 @@ const MOSTRAR_PANEL = true;
 export default function App() {
   const [config, acciones] = usarConfig();
   const visibles = config.orden.filter((id) => secciones[id].fija || config.activas[id]);
+  usarRevelar(visibles.map((id) => id + (config.variantes[id] || '')).join());
   const links = visibles.filter((id) => secciones[id].menu).map((id) => ({ id, texto: secciones[id].menu }));
 
   // Las animaciones del kit (entrada de la portada, efectos del menú) se cargan una vez.

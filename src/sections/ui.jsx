@@ -37,3 +37,8 @@ export function Foto({ f, className = '', eager = false, ancho, alto }) {
     </picture>
   );
 }
+
+// Marco: una línea fina desplazada detrás de la foto (no la encuadra: queda corrida abajo a la derecha).
+export function Marco({ children, className = '', lado = 'derecha' }) {
+  return <div className={`marco marco--${lado} ${className}`}>{children}</div>;
+}
