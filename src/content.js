@@ -79,11 +79,11 @@ export const servicios = {
   bajada: 'Todo se diseña y se fabrica a medida para cada espacio.',
   foto: { src: IG + 's04.jpg', alt: 'Bajo mesada de madera clara con bacha gris y revestimiento de mármol' },
   items: [
-    { nombre: 'Cocinas', linea: 'Bajo mesadas, alacenas, barras y estantes abiertos.' },
-    { nombre: 'Placares y vestidores', linea: 'Frentes, interiores, cajoneras, barrales y luz.' },
-    { nombre: 'Vanitorios', linea: 'Muebles de baño a medida, con o sin luz.' },
-    { nombre: 'Escritorios y guardado', linea: 'Escritorios, bibliotecas y muebles para el living.' },
-    { nombre: 'El diseño del proyecto', linea: 'Te ayudamos a pensar el mueble antes de fabricarlo.' },
+    { nombre: 'Cocinas', icono: 'cocina', linea: 'Bajo mesadas, alacenas, barras y estantes abiertos.' },
+    { nombre: 'Placares y vestidores', icono: 'placar', linea: 'Frentes, interiores, cajoneras, barrales y luz.' },
+    { nombre: 'Vanitorios', icono: 'vanitorio', linea: 'Muebles de baño a medida, con o sin luz.' },
+    { nombre: 'Escritorios y guardado', icono: 'escritorio', linea: 'Escritorios, bibliotecas y muebles para el living.' },
+    { nombre: 'El diseño del proyecto', icono: 'diseno', linea: 'Te ayudamos a pensar el mueble antes de fabricarlo.' },
   ],
 };
 

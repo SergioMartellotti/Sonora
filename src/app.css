@@ -334,3 +334,20 @@ main > section:not(.hero, .ground-surface, .cultural) + section:not(.ground-surf
   .revelar:not(.is-visto) .marco > *, .revelar:not(.is-visto) .marco::after { clip-path: none; }
   .destacado__img, .destacado__ficha > * { animation: none; }
 }
+
+/* Íconos de los servicios */
+.servicio-icono {
+  flex: none; display: grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 10px;
+  background: color-mix(in oklab, var(--p-accent), transparent 90%);
+  color: var(--p-accent);
+}
+.servicio-icono .icono { width: 34px; height: 34px; }
+.servicio-icono--grande { width: 60px; height: 60px; border-radius: 12px; }
+.servicio-icono--grande .icono { width: 42px; height: 42px; }
+.rows > li.servicio-fila { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; align-items: center; }
+.servicio-card__top { display: flex; align-items: center; justify-content: space-between; }
+@media (hover: hover) and (pointer: fine) {
+  .servicio-icono .icono { transition: transform 300ms var(--ease-out); }
+  .servicio-fila:hover .icono, .servicio-card:hover .icono { transform: translateY(-2px); }
+}
