@@ -40,9 +40,11 @@ function HeroCine() {
 function HeroDividido() {
   return (
     <section className="hero hero--split" data-enter aria-labelledby="hero-h">
+      <img className="hojas-deco hojas-deco--hero" src={hero.hojas} alt="" aria-hidden="true" />
       <div className="wrap">
         <div className="hero-text grid hero-split">
           <div className="hero-copy span-6">
+            <p className="hero__ante">{hero.antetitulo}</p>
             <h1 key={hero.titulo} id="hero-h">{hero.titulo}</h1>
             <p className="t-lead">{hero.bajada}</p>
             <Botones />

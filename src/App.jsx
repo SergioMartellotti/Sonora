@@ -4,6 +4,7 @@ import Nav from './sections/Nav.jsx';
 import Footer from './sections/Footer.jsx';
 import { BotonWhatsapp } from './sections/ui.jsx';
 import Panel from './editor/Panel.jsx';
+import Visor from './sections/Visor.jsx';
 import { usarConfig } from './editor/usarConfig.js';
 import { usarRevelar } from './revelar.js';
 
@@ -37,6 +38,7 @@ export default function App() {
       <nav className="actionbar" aria-label="Acciones rápidas" data-bar="always">
         <BotonWhatsapp flecha={false} />
       </nav>
+      <Visor />
       {MOSTRAR_PANEL && <Panel config={config} acciones={acciones} />}
     </>
   );

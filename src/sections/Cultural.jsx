@@ -2,7 +2,6 @@ import { cultural } from '../content.js';
 import { Flecha, Foto as FotoBase } from './ui.jsx';
 
 // Componente "Sonora Cultural": la noche mensual en el taller.
-// Variantes: "noche" (fondo oscuro con fotos) y "afiche" (colores y letras de los afiches).
 
 function Encabezado() {
   return (
@@ -58,36 +57,18 @@ function Foto({ f, className = '' }) {
   );
 }
 
-export default function Cultural({ variante }) {
+// Estilo afiche (colores y letras de los afiches) con el collage de tres fotos.
+export default function Cultural() {
   const [grande, ...chicas] = cultural.fotos;
-
-  if (variante === 'afiche') {
-    return (
-      <section className="section cultural cultural--afiche" id="cultural" aria-labelledby="cultural-h">
-        <div className="wrap">
-          <div className="grid grid--top">
-            <div className="span-6 stack-6">
-              <Encabezado />
-              <Fechas />
-            </div>
-            <div className="span-5 start-8 cultural__marco">
-              <Foto f={chicas[0]} />
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <section className="section cultural cultural--noche" id="cultural" aria-labelledby="cultural-h" style={{ '--hm': 2 }}>
+    <section className="section cultural cultural--afiche" id="cultural" aria-labelledby="cultural-h" style={{ '--hm': 2 }}>
       <div className="wrap">
         <div className="grid grid--top">
           <div className="span-5 stack-6">
             <Encabezado />
             <Fechas />
           </div>
-          <div className="span-6 start-7 cultural__collage">
+          <div className="span-6 start-7 cultural__collage cultural__marco">
             <Foto f={grande} className="cultural__foto--ancha" />
             {chicas.map((f) => <Foto key={f.src} f={f} />)}
           </div>
