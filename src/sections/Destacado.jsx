@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { destacado } from '../content.js';
 import { Foto, Marco } from './ui.jsx';
 
@@ -10,6 +10,15 @@ export default function Destacado() {
   const p = destacado.items[i];
   const ir = (paso) => setI((n) => (n + paso + total) % total);
   const dos = (n) => String(n).padStart(2, '0');
+  // En el celular también se pasa de proyecto deslizando la foto con el dedo.
+  const toque = useRef(null);
+  const alTocar = (e) => { toque.current = e.touches[0].clientX; };
+  const alSoltar = (e) => {
+    if (toque.current == null) return;
+    const dx = e.changedTouches[0].clientX - toque.current;
+    toque.current = null;
+    if (Math.abs(dx) > 40) ir(dx < 0 ? 1 : -1);
+  };
 
   return (
     <section className="section destacado" id="destacado" aria-labelledby="destacado-h">
@@ -20,7 +29,7 @@ export default function Destacado() {
         </div>
         <div className="destacado__caja">
           <Marco className="destacado__foto" lado="izquierda">
-            <div className="destacado__img" key={i}><Foto f={p} /></div>
+            <div className="destacado__img" key={i} onTouchStart={alTocar} onTouchEnd={alSoltar}><Foto f={p} /></div>
           </Marco>
           <div className="destacado__ficha" key={'f' + i} aria-live="polite">
             <h3 className="destacado__banda">{p.proyecto}</h3>
