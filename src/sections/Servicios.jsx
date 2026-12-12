@@ -1,11 +1,15 @@
 import { servicios } from '../content.js';
 import { Foto, Marco } from './ui.jsx';
+import { Icono } from './iconos.jsx';
 
 function Lista() {
   return (
     <ul className="rows">
       {servicios.items.map((s) => (
-        <li key={s.nombre}><span className="rows__name">{s.nombre}</span><p>{s.linea}</p></li>
+        <li key={s.nombre} className="servicio-fila">
+          <span className="servicio-icono"><Icono nombre={s.icono} /></span>
+          <div><span className="rows__name">{s.nombre}</span><p>{s.linea}</p></div>
+        </li>
       ))}
     </ul>
   );
@@ -21,7 +25,7 @@ export default function Servicios({ variante }) {
           <div className="grid">
             {servicios.items.map((s, i) => (
               <article key={s.nombre} className="card servicio-card span-4">
-                <span className="servicio-card__num">{String(i + 1).padStart(2, '0')}</span>
+                <div className="servicio-card__top"><span className="servicio-icono servicio-icono--grande"><Icono nombre={s.icono} /></span><span className="servicio-card__num">{String(i + 1).padStart(2, '0')}</span></div>
                 <h3>{s.nombre}</h3>
                 <p>{s.linea}</p>
               </article>
