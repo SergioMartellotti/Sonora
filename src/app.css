@@ -1,0 +1,236 @@
+/* Estilos propios de la página, encima del kit (public/assets/system.css). */
+
+/* Paleta y tipografía de Sonora: crema, el verde del árbol del logo y el verde oscuro como acción.
+   Sonora Cultural suma el azul petróleo y el amarillo de las casitas. Cambiá los colores acá. */
+:root {
+  --p-bg: #f6f3ea; --p-surface: #ebe6d8; --p-ink: #1e2a25; --p-muted: #5a645e;
+  --p-accent: #237a62; --p-accent-ink: #ffffff; --p-action: #1d6a55; --p-action-ink: #ffffff;
+  --p-inv-bg: #1c3029; --p-inv-surface: #243a32; --p-inv-ink: #f6f3ea; --p-inv-muted: #a9b6ae;
+  --p-inv-accent: #9fd3bd; --p-inv-accent-ink: #1c3029; --p-inv-action: #f6f3ea; --p-inv-action-ink: #1c3029;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* curva fuerte de salida (Emil) para lo que entra o aparece */
+  --c-petroleo: #286878; --c-amarillo: #e3c96f; --c-verde: #389078; --c-papel: #f2e9c6; --c-noche: #121a19;
+  --font-display: "Work Sans Variable", "Work Sans", system-ui, sans-serif;
+  --font-text: "Work Sans Variable", "Work Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+
+/* Logo: el árbol y "sonora" en minúscula, como en el Instagram */
+.logo-sonora { display: inline-flex; align-items: center; gap: 10px; font: 600 22px/1 var(--font-text); letter-spacing: -0.01em; color: var(--p-accent); text-decoration: none; }
+.logo-sonora img { width: 36px; height: 36px; display: block; }
+
+
+
+/* Portada "cine": el botón principal mantiene el color de acento dentro de la caja oscura */
+.hero__over > :first-child { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+
+/* Portada "foto arriba" */
+.hero-photo-top { display: flex; flex-direction: column; padding-top: var(--nav); }
+.hero-photo-top__img { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.hero-photo-top__img img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); display: block; }
+.hero-photo-top > .wrap { padding-block: var(--s-7) var(--s-8); }
+.hero-photo-top__text { align-items: start; }
+.hero-photo-top h1 { font-size: clamp(38px, 4.4vw, 64px); }
+@media (max-width: 639px) { .hero-photo-top > .wrap { padding-block: var(--s-6); } }
+
+/* Proceso con fotos */
+#proceso .panel { --p-h: 336px; }
+@media (max-width: 639px) { #proceso .panel { --p-h: 200px; } }
+
+/* Trabajos en celular: fotos un poco más bajas para que entren en dos pantallas */
+@media (max-width: 639px) { #trabajos .tile { --tile-ratio: 4 / 3; } }
+
+/* Trabajos "muro" */
+.muro { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 200px; gap: 2px; }
+.muro__item { position: relative; margin: 0; overflow: hidden; }
+.muro__item--vertical { grid-row: span 2; }
+.muro__item img { width: 100%; height: 100%; object-fit: cover; }
+.muro__nombre { position: absolute; left: var(--s-3); bottom: var(--s-3); padding: var(--s-1) var(--s-3); border-radius: var(--r-sm);
+  background: var(--p-inv-bg); color: var(--p-inv-ink); font-size: var(--t-small); opacity: 0; transform: translateY(4px); transition: opacity 120ms var(--ease-out), transform 120ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .muro__item:hover .muro__nombre { opacity: 1; transform: none; transition-duration: 180ms; } }
+.muro__item:focus-within .muro__nombre { opacity: 1; transform: none; }
+@media (max-width: 1023px) { .muro { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; grid-auto-flow: dense; } }
+@media (hover: none) { .muro__nombre { opacity: 1; transform: none; } }
+
+/* Trabajos con filtros */
+.filtros { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-6); }
+.filtro { height: 44px; padding: 0 var(--s-5); border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
+  font: 500 15px/1 var(--font-text); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 120ms var(--ease-out); }
+.filtro:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .filtro:hover { background: var(--g-alt, var(--p-surface)); } }
+.filtro[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* Servicios en tarjetas */
+.servicio-card { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6); min-height: 200px; }
+.servicio-card__num { font: 400 var(--t-h3)/1 var(--font-display); color: var(--accent); }
+@media (min-width: 1024px) { .grid > .servicio-card:nth-child(n+4) { grid-column: auto / span 6; } }
+.servicio-card h3 { font: 500 var(--t-card)/1.3 var(--font-text); }
+
+/* Proceso en texto */
+.pasos-linea { list-style: none; padding: 0; margin: 0; }
+.pasos-linea li { display: grid; gap: var(--s-3); align-content: start; border-top: 2px solid var(--ink); padding-top: var(--s-5); }
+.pasos-linea__num { font: 400 clamp(64px, 8vw, 120px)/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color: var(--accent); }
+.pasos-linea h3 { font: 500 var(--t-card)/1.3 var(--font-text); }
+
+/* Frase del taller */
+.frase .wrap { display: grid; align-content: center; gap: var(--s-5); }
+.frase__texto { font: var(--display-weight) clamp(30px, 4.2vw, 60px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); max-width: 24ch; }
+.frase__w { color: color-mix(in oklab, var(--ink) 30%, var(--bg)); transition: color 250ms ease; }
+.frase__w.is-on { color: var(--ink); }
+.frase__w--fuerte.is-on { color: var(--accent); }
+.frase--quieta .frase__w { color: var(--ink); }
+
+/* Maderas */
+.madera { display: grid; gap: var(--s-3); align-content: start; }
+.madera__muestra { aspect-ratio: 1; border-radius: var(--r-lg); background: var(--tono); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
+.madera__muestra--veta {
+  background: repeating-linear-gradient(100deg, var(--tono) 0 14px, color-mix(in oklab, var(--tono) 82%, #3a2a1c) 14px 17px, var(--tono) 17px 30px); }
+.madera h3 { font: 500 var(--t-card)/1.3 var(--font-text); }
+.madera p { color: var(--muted); }
+@media (max-width: 1023px) { .grid > .madera { grid-column: auto / span 6; } }
+
+/* Formulario a WhatsApp */
+.contacto-form { padding: var(--s-7); background: var(--g-alt, var(--p-surface)); border-radius: var(--r-lg); display: grid; gap: var(--s-4); }
+.contacto-form select { height: 48px; width: 100%; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); font: 400 16px var(--font-text); }
+@media (max-width: 639px) { .contacto-form { padding: var(--s-5); } }
+
+/* Footer en celular */
+@media (max-width: 639px) { .closing__cta .btn--xl { width: 100%; white-space: normal; } }
+
+/* Panel de opciones (solo para elegir; se apaga en App.jsx) */
+.panel-abrir { position: fixed; right: 16px; bottom: 88px; z-index: 50; height: 44px; padding: 0 18px; border-radius: 999px; border: 0;
+  background: #1f2328; color: #fff; font: 500 14px/1 system-ui, sans-serif; box-shadow: 0 6px 20px rgb(0 0 0 / .2); cursor: pointer; }
+@media (min-width: 640px) { .panel-abrir { bottom: 16px; } }
+.opciones { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: min(360px, calc(100vw - 32px)); max-height: calc(100vh - 104px); overflow: auto;
+  background: #fff; color: #1f2328; border-radius: 14px; box-shadow: 0 12px 40px rgb(0 0 0 / .25); font: 400 14px/1.4 system-ui, sans-serif; }
+.opciones__head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #e5e5e5; position: sticky; top: 0; background: #fff; }
+.opciones__x { width: 32px; height: 32px; border: 0; background: none; font-size: 22px; cursor: pointer; }
+.opciones__lista { list-style: none; margin: 0; padding: 6px 16px; }
+.opciones__lista li { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.opciones__lista li.is-off .opciones__toggle span { color: #999; }
+.opciones__toggle { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.opciones__toggle input { width: 18px; height: 18px; accent-color: #1d6a55; }
+.opciones__mover { display: flex; gap: 4px; }
+.opciones__mover button { width: 30px; height: 30px; border: 1px solid #ddd; border-radius: 6px; background: #fafafa; cursor: pointer; }
+.opciones__mover button:disabled { opacity: .35; cursor: default; }
+.opciones__lista select { grid-column: 1 / -1; height: 34px; border: 1px solid #ddd; border-radius: 6px; padding: 0 8px; font: inherit; background: #fafafa; }
+.opciones__pie { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 16px; }
+.opciones__pie button { flex: 1 1 auto; height: 36px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; font: 500 13px system-ui, sans-serif; cursor: pointer; }
+
+/* Celular: la barra de WhatsApp de abajo reemplaza al botón del menú (el kit lo hace solo cuando la barra
+   cuelga directo del body; en React está dentro de #root) */
+@media (max-width: 639px) {
+  :root { --bar: calc(64px + env(safe-area-inset-bottom)); }
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__toggle { margin-left: auto; }
+}
+
+/* Sonora Cultural */
+.cultural__logo { width: 104px; height: auto; }
+.cultural__marca { font: 400 20px/1.2 "Bree Serif", Georgia, serif; }
+.cultural__firma { font: 600 28px/1 "Caveat", cursive; margin-right: 4px; }
+.cultural h2 { font-family: "Bree Serif", Georgia, serif; font-weight: 400; letter-spacing: 0; max-width: 16ch; }
+.cultural__texto { font-size: var(--t-lead, 20px); max-width: 38ch; }
+.cultural__ejes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.cultural__ejes li { padding: 6px 14px; border-radius: 999px; font: 500 15px/1.2 var(--font-text); }
+.cultural__fechas { display: grid; gap: var(--s-3); }
+.cultural__fechas h3 { font: 500 var(--t-small, 14px)/1 var(--font-text); text-transform: uppercase; letter-spacing: .08em; }
+.cultural__fecha { display: grid; grid-template-columns: 72px 1fr; gap: var(--s-4); align-items: center; padding-block: var(--s-3); border-top: 1px solid var(--cf-line); }
+.cultural__fecha strong { display: block; font: 400 20px/1.25 "Bree Serif", Georgia, serif; }
+.cultural__fecha span:not(.cultural__dia) { font-size: 15px; }
+.cultural__dia { font: 400 22px/1 "Bree Serif", Georgia, serif; }
+.cultural__btn { justify-self: start; margin-top: var(--s-3); }
+.cultural__foto { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-md, 10px); }
+.cultural__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cultural__credito { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgb(0 0 0 / .55); color: #fff; font-size: 12px; }
+
+/* Variante "noche" */
+.cultural--noche { background: var(--c-noche); color: #f3ecd9; --cf-line: rgb(243 236 217 / .18); }
+.cultural--noche h2 { color: #f3ecd9; }
+.cultural--noche .cultural__marca, .cultural--noche .cultural__dia { color: var(--c-amarillo); }
+.cultural--noche .cultural__texto, .cultural--noche .cultural__fecha span:not(.cultural__dia) { color: #c9c2ae; }
+.cultural--noche .cultural__ejes li { background: rgb(227 201 111 / .14); color: var(--c-amarillo); }
+.cultural--noche .cultural__fechas h3 { color: #9fb5ae; }
+.cultural--noche .cultural__btn { --action: var(--c-amarillo); --action-ink: var(--c-noche); background: var(--c-amarillo); color: var(--c-noche); }
+.cultural__collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 300px 360px; gap: var(--s-3); }
+.cultural__foto--ancha { grid-column: 1 / -1; }
+@media (max-width: 1023px) { .cultural__collage { margin-top: var(--s-7); grid-template-rows: 240px 280px; } }
+@media (max-width: 639px) { .cultural__collage { grid-template-rows: 200px 220px; } }
+
+/* Variante "afiche" */
+.cultural--afiche { background: var(--c-papel); color: var(--c-petroleo); --cf-line: rgb(40 104 120 / .25); }
+.cultural--afiche h2 { color: var(--c-petroleo); }
+.cultural--afiche .cultural__marca, .cultural--afiche .cultural__dia { color: var(--c-verde); }
+.cultural--afiche .cultural__texto, .cultural--afiche .cultural__fecha span:not(.cultural__dia) { color: #3d5c63; }
+.cultural--afiche .cultural__ejes li { background: var(--c-amarillo); color: var(--c-petroleo); }
+.cultural--afiche .cultural__btn { background: var(--c-petroleo); color: #fff; }
+.cultural__marco { padding: var(--s-4); background: var(--c-amarillo); border-radius: var(--r-md, 10px); }
+.cultural__marco .cultural__foto { aspect-ratio: 3 / 4; }
+@media (max-width: 1023px) { .cultural__marco { margin-top: var(--s-7); } }
+
+/* Filtros: los trabajos que quedan entran juntos con un escalonado corto (40 ms), sin bloquear clics */
+.filtrado { animation: filtrado-in 260ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms); }
+.filtrado > .tile { height: 100%; }
+@keyframes filtrado-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+
+/* Panel de opciones: aparece desde el botón (abajo a la derecha) y el botón responde al apretarlo */
+.opciones { transform-origin: bottom right; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+@starting-style { .opciones { opacity: 0; transform: scale(0.96) translateY(6px); } }
+.panel-abrir { transition: transform 120ms var(--ease-out); }
+.panel-abrir:active, .opciones__pie button:active, .opciones__mover button:active { transform: scale(0.97); }
+.opciones__pie button, .opciones__mover button { transition: transform 120ms var(--ease-out); }
+
+/* Movimiento reducido: se mantienen los cambios de color y opacidad, se saca el desplazamiento */
+@media (prefers-reduced-motion: reduce) {
+  .filtrado { animation-name: filtrado-fade; }
+  .muro__nombre { transform: none; }
+  .opciones { transition: opacity 200ms ease; }
+  @starting-style { .opciones { transform: none; } }
+  .filtro:active, .panel-abrir:active, .opciones__pie button:active, .opciones__mover button:active { transform: none; }
+}
+@keyframes filtrado-fade { from { opacity: 0; } }
+
+/* Espacios entre secciones: cada sección mide lo que su contenido (el kit las forzaba a 1 o 2 pantallas
+   enteras y dejaba huecos). La portada sigue ocupando la primera pantalla. */
+:root { --sec-pad: clamp(56px, 6vw, 88px); }
+main > :is(section, .section):not(.hero), footer.closing {
+  height: auto; min-height: 0;
+  padding: var(--sec-pad) 0;
+}
+main > :is(section, .section):not(.hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto; }
+main > :is(section, .section).g2 > .wrap { display: flex; flex-direction: column; row-gap: var(--s-6); }
+main > :is(section, .section) > .wrap > .fill, .group > .fill { flex: none; }
+/* Dos secciones seguidas con el mismo fondo comparten el espacio en lugar de sumarlo */
+main > section:not(.hero, .ground-surface, .cultural) + section:not(.ground-surface, .cultural) { padding-top: calc(var(--sec-pad) * 0.5); }
+/* Celular: la barra de WhatsApp de abajo no tapa el final del pie */
+@media (max-width: 639px) { footer.closing { padding-bottom: calc(var(--sec-pad) + var(--bar)); } }
+.frase { padding-block: calc(var(--sec-pad) * 1.2); }
+
+/* Portada en celular: deja lugar para la barra de WhatsApp de abajo (si no, la barra tapa los botones)
+   y no repite el botón de WhatsApp, que ya está en la barra */
+@media (max-width: 639px) {
+  /* el kit pone --bar en 0 en la portada cuando la barra no cuelga del body (en React está en #root) */
+  main > .hero { --bar: calc(64px + env(safe-area-inset-bottom)) !important; }
+  .hero .btn-row > .btn--primary { display: none; }
+}
+
+/* Fotos con recorte propio y versión para celular (componente Foto en ui.jsx) */
+.foto-pic { display: contents; }
+img.foto { object-position: var(--pos, var(--ly-pos, 50% 50%)); }
+:is(.frame, .panel) > picture > .frame__img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+@media (max-width: 639px) {
+  img.foto { object-position: var(--pos-m, var(--pos, var(--ly-pos-phone, var(--ly-pos, 50% 50%)))); }
+}
+
+/* Portada en celular y tablet (texto y foto lado a lado): la foto arriba, el texto debajo */
+@media (max-width: 1023px) {
+  .hero-split > .hero-visual { order: -1; flex: 1 1 0; min-height: 220px; }
+  .hero--split .hero-split { row-gap: var(--s-5); }
+}
+
+/* Proceso en celular: fotos más altas, para que no queden franjas que cortan a las personas */
+@media (max-width: 639px) { #proceso .panel { --p-h: 300px; } }
+
+/* Una foto con versión para celular dentro de una ficha de trabajo */
+.tile__media > picture > img { width: 100%; height: 100%; object-fit: cover; display: block; }
