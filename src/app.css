@@ -3,22 +3,26 @@
 /* Paleta y tipografía de Sonora: crema, el verde del árbol del logo y el verde oscuro como acción.
    Sonora Cultural suma el azul petróleo y el amarillo de las casitas. Cambiá los colores acá. */
 :root {
-  --p-bg: #f6f3ea; --p-surface: #ebe6d8; --p-ink: #1e2a25; --p-muted: #5a645e;
-  --p-accent: #237a62; --p-accent-ink: #ffffff; --p-action: #1d6a55; --p-action-ink: #ffffff;
-  --p-inv-bg: #1c3029; --p-inv-surface: #243a32; --p-inv-ink: #f6f3ea; --p-inv-muted: #a9b6ae;
-  --p-inv-accent: #9fd3bd; --p-inv-accent-ink: #1c3029; --p-inv-action: #f6f3ea; --p-inv-action-ink: #1c3029;
+  /* Sistema gráfico 2026 (Agustina Morales): arena, salvia, el verde del árbol, marrón madera y topo */
+  --p-bg: #f6eedc; --p-surface: #ecdfc0; --p-ink: #2b3124; --p-muted: #645f4d;
+  --p-accent: #4a733f; --p-accent-ink: #f6eedc; --p-action: #516e40; --p-action-ink: #fbf6ea;
+  --p-inv-bg: #33472b; --p-inv-surface: #3d5534; --p-inv-ink: #f4e7c9; --p-inv-muted: #c9c1a2;
+  --p-inv-accent: #dcc496; --p-inv-accent-ink: #33472b; --p-inv-action: #f4e7c9; --p-inv-action-ink: #33472b;
+  --c-arena: #dcc496; --c-salvia: #8a9165; --c-verde: #516e40; --c-arbol: #5c8654; --c-marron: #6b481e; --c-topo: #9a8872; --c-crema: #f1e1bf;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* curva fuerte de salida (Emil) para lo que entra o aparece */
-  --c-petroleo: #286878; --c-amarillo: #e3c96f; --c-verde: #389078; --c-papel: #f2e9c6; --c-noche: #121a19;
-  --font-display: "Work Sans Variable", "Work Sans", system-ui, sans-serif;
-  --font-text: "Work Sans Variable", "Work Sans", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.025em;
-  --display-tracking-xl: -0.035em;
+  /* Sonora Cultural conserva su propia paleta */
+  --c-petroleo: #286878; --c-amarillo: #e3c96f; --c-papel: #f2e9c6; --c-noche: #121a19;
+  --font-display: "Lora Variable", "Lora", Georgia, serif;
+  --font-text: "Montserrat Variable", "Montserrat", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
 }
 
 /* Logo: el árbol y "sonora" en minúscula, como en el Instagram */
-.logo-sonora { display: inline-flex; align-items: center; gap: 10px; font: 600 22px/1 var(--font-text); letter-spacing: -0.01em; color: var(--p-accent); text-decoration: none; }
-.logo-sonora img { width: 36px; height: 36px; display: block; }
+.logo-sonora { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-sonora img { display: block; width: 40px; height: auto; }
+.logo-sonora .logo-sonora__palabra { width: 92px; height: auto; margin-top: 2px; }
 
 
 
@@ -166,7 +170,7 @@
 .cultural--afiche .cultural__ejes li { background: var(--c-amarillo); color: var(--c-petroleo); }
 .cultural--afiche .cultural__btn { background: var(--c-petroleo); color: #fff; }
 .cultural__marco { padding: var(--s-4); background: var(--c-amarillo); border-radius: var(--r-md, 10px); }
-.cultural__marco .cultural__foto { aspect-ratio: 3 / 4; }
+.cultural__marco.cultural__collage { padding: var(--s-3); }
 @media (max-width: 1023px) { .cultural__marco { margin-top: var(--s-7); } }
 
 /* Filtros: los trabajos que quedan entran juntos con un escalonado corto (40 ms), sin bloquear clics */
@@ -351,3 +355,226 @@ main > section:not(.hero, .ground-surface, .cultural) + section:not(.ground-surf
   .servicio-icono .icono { transition: transform 300ms var(--ease-out); }
   .servicio-fila:hover .icono, .servicio-card:hover .icono { transform: translateY(-2px); }
 }
+
+
+/* ============================================================
+   Rebranding 2026: sistema gráfico y catálogo de cocinas
+   ============================================================ */
+
+/* Títulos en serif, como la palabra del logo; rótulos en Montserrat con mayúsculas espaciadas, como la tarjeta */
+h1, h2, .frase__texto, .visor__titulo, .lineas__titulo { font-family: var(--font-display); font-weight: 500; }
+.t-label, .hero__ante, .visor__ante, .lineas__ante, .lineas__mat-t, .cierre-datos dt {
+  font: 700 12px/1.3 var(--font-text); letter-spacing: 0.16em; text-transform: uppercase; color: var(--p-accent);
+}
+.hero__ante { margin-bottom: var(--s-3); }
+.destacado__banda { background: var(--p-action); color: var(--p-action-ink); font-family: var(--font-text); }
+.btn { font-family: var(--font-text); }
+
+/* Hojas del sistema gráfico como decoración (siempre detrás del contenido) */
+:is(.hero--split, .frase, .lineas, .cierre-banda) { position: relative; overflow: hidden; isolation: isolate; }
+.hojas-deco { position: absolute; z-index: -1; pointer-events: none; user-select: none; height: auto; opacity: 0.55; }
+/* El ramo nace en una esquina: cada variante lo apoya en la suya, así las hojas se ven enteras */
+.hojas-deco--der { right: 0; bottom: 0; width: clamp(180px, 22vw, 340px); }
+.hojas-deco--izq { left: 0; top: 0; width: clamp(140px, 15vw, 230px); transform: scale(-1, -1); opacity: 0.4; }
+.hojas-deco--hero { left: 0; bottom: 0; width: clamp(160px, 17vw, 270px); transform: scaleX(-1); opacity: 0.45; }
+@media (max-width: 1023px) { .hojas-deco--hero { display: none; } }
+
+/* Frase: banda arena con el árbol */
+.frase { background: var(--p-surface); }
+.frase .wrap { position: relative; }
+.frase__arbol { width: 64px; height: auto; }
+.frase__w { color: color-mix(in oklab, var(--ink) 28%, var(--p-surface)); }
+@media (max-width: 639px) { .frase .hojas-deco--der { width: 150px; opacity: 0.4; } .frase .hojas-deco--izq { display: none; } }
+
+/* Botón que abre el visor (fotos de trabajos) */
+.abrir-fotos { display: block; position: relative; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: zoom-in; overflow: hidden; border-radius: inherit; }
+.abrir-fotos img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 500ms var(--ease-out); }
+.abrir-fotos__pista {
+  position: absolute; right: 12px; bottom: 12px; padding: 7px 12px; border-radius: 999px;
+  background: rgb(43 49 36 / 0.78); color: var(--c-crema); font: 600 12px/1 var(--font-text); letter-spacing: 0.04em;
+  opacity: 0; transform: translateY(4px); transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.abrir-fotos:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 3px; }
+.abrir-fotos:focus-visible .abrir-fotos__pista { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .abrir-fotos:hover img { transform: scale(1.03); }
+  .abrir-fotos:hover .abrir-fotos__pista { opacity: 1; transform: none; }
+}
+@media (hover: none) { .abrir-fotos__pista { opacity: 1; transform: none; } }
+.muro__item .abrir-fotos__pista { bottom: auto; top: 12px; }
+
+/* Servicios: cada opción es un botón que abre sus fotos */
+.rows > li:has(> .servicio-fila) { padding: 0; }
+.servicio-fila {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; column-gap: 16px; align-items: center;
+  width: 100%; padding: 14px 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer;
+}
+.servicio-fila__txt { display: grid; gap: 4px; }
+.servicio-fila__linea { color: var(--p-muted); }
+.servicio-mas { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/1 var(--font-text); color: var(--p-accent); white-space: nowrap; }
+.servicio-mas svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out); }
+.servicio-fila .servicio-mas { opacity: 0.55; transition: opacity 160ms ease; }
+.servicio-fila:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 4px; border-radius: 8px; }
+@media (hover: hover) and (pointer: fine) {
+  .servicio-fila:hover .servicio-mas { opacity: 1; }
+  .servicio-fila:hover .servicio-mas svg, .servicio-card:hover .servicio-mas svg { transform: translateX(3px); }
+}
+@media (max-width: 639px) { .servicio-fila .servicio-mas { font-size: 0; gap: 0; opacity: 1; } }
+.servicio-fila:active, .servicio-card:active { transform: scale(0.99); }
+button.servicio-card { text-align: left; font: inherit; color: inherit; border: 0; cursor: pointer; width: 100%; }
+.servicio-card__h { font: 600 var(--t-card)/1.3 var(--font-text); }
+.servicio-card__p { color: var(--p-muted); }
+.servicio-card .servicio-mas { margin-top: auto; }
+
+/* Chips como en el catálogo: verde, rectos, texto claro */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li { padding: 6px 10px; background: var(--p-action); color: var(--p-action-ink); font: 700 12px/1.2 var(--font-text); letter-spacing: 0.02em; }
+
+/* Líneas de cocina */
+.lineas .hojas-deco--der { opacity: 0.4; }
+.lineas__caja { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+/* El título va arriba de la lista, así la sección entera entra en una pantalla */
+.lineas__lado { display: grid; gap: clamp(20px, 2.4vw, 32px); }
+.lineas__head { margin: 0; }
+.lineas__head h2 { margin-block: 6px 10px; font-size: clamp(32px, 3vw, 44px); }
+.lineas__head p:last-child { font-size: 16px; }
+.lineas__lista { display: grid; border-top: 1px solid var(--line, rgb(0 0 0 / 0.12)); }
+.lineas__item {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-items: baseline;
+  padding: 8px 12px 8px 14px; border: 0; border-bottom: 1px solid var(--line, rgb(0 0 0 / 0.12)); border-left: 4px solid transparent;
+  background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.lineas__num { font: 700 13px/1 var(--font-text); color: var(--p-accent); letter-spacing: 0.06em; }
+.lineas__nombre { font: 600 16px/1.3 var(--font-text); }
+.lineas__perfil { grid-column: 2; font-size: 14px; color: var(--p-muted); }
+.lineas__item[aria-selected="true"] { background: #fffdf7; border-left-color: var(--p-action); }
+.lineas__item:focus-visible { outline: 2px solid var(--p-accent); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .lineas__item:hover:not([aria-selected="true"]) { background: color-mix(in oklab, var(--p-surface), transparent 40%); } }
+.lineas__ficha {
+  scroll-margin-top: calc(var(--nav) + 16px);
+  position: sticky; top: calc(var(--nav) + 24px);
+  background: #fffdf7; border-left: 6px solid var(--p-action); padding: clamp(20px, 2.4vw, 30px);
+  box-shadow: 0 24px 60px -36px rgb(43 49 36 / 0.4); display: grid; gap: 12px; align-content: start;
+  animation: dest-texto 420ms var(--ease-out);
+}
+.lineas__foto { --ratio: 34%; margin-bottom: 4px; }
+.lineas__titulo { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; margin: 0; }
+.lineas__texto { margin: 0; color: var(--p-muted); max-width: 60ch; }
+.lineas__mat { background: var(--p-surface); padding: 14px 16px; display: grid; gap: 8px; }
+.lineas__mat dl { margin: 0; display: grid; gap: 6px; }
+.lineas__mat dt { display: inline; font-weight: 700; color: var(--p-accent); }
+.lineas__mat dd { display: inline; margin: 0; }
+.lineas__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.lineas__apertura { font-size: 14px; color: var(--p-muted); }
+@media (max-width: 899px) {
+  .lineas__caja { grid-template-columns: 1fr; }
+  .lineas__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0; gap: 8px; }
+  .lineas__item { border: 1px solid var(--line, rgb(0 0 0 / 0.12)); border-left-width: 4px; padding: 10px; grid-template-columns: 1fr; }
+  .lineas__perfil { display: none; }
+  .lineas__num { font-size: 11px; }
+  .lineas__nombre { font-size: 14px; }
+  .lineas__ficha { position: static; }
+}
+
+/* Objetos Sonora */
+.producto { display: grid; gap: 8px; align-content: start; }
+.producto__img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: #fffdf7; }
+.producto__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 500ms var(--ease-out); }
+.producto__img--contener img { object-fit: contain; padding: 12px; }
+.producto h3 { font: 600 17px/1.3 var(--font-text); margin: 6px 0 0; }
+.producto p { margin: 0; color: var(--p-muted); font-size: 15px; }
+.productos__cta { margin-top: var(--s-6); }
+@media (hover: hover) and (pointer: fine) { .producto:hover .producto__img img { transform: scale(1.03); } }
+@media (max-width: 1023px) { .productos .producto { grid-column: span 6; } }
+
+/* Cierre: banda verde con los datos de contacto, como la última página del catálogo */
+.cierre-banda {
+  background: var(--p-inv-bg); color: var(--p-inv-ink); padding: clamp(28px, 5vw, 56px); border-radius: 6px;
+  --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
+  display: grid; gap: var(--s-5); justify-items: start;
+}
+.cierre-banda h2 { color: var(--p-inv-ink); }
+.cierre-banda .section-head p { color: var(--p-inv-muted); }
+.cierre-banda .btn--primary { --action: var(--c-crema); --action-ink: var(--p-inv-bg); background: var(--c-crema); color: var(--p-inv-bg); }
+.cierre-banda .hojas-deco { opacity: 0.25; }
+.cierre-datos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; margin: var(--s-3) 0 0; border: 1px solid rgb(244 231 201 / 0.18); }
+.cierre-datos > div { padding: 14px 16px; border-right: 1px solid rgb(244 231 201 / 0.18); min-width: 0; }
+.cierre-datos > div:last-child { border-right: 0; }
+.cierre-datos dt { color: var(--p-inv-muted); font-weight: 500; margin-bottom: 6px; }
+.cierre-datos dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.cierre-datos a { color: inherit; }
+@media (max-width: 899px) {
+  .cierre-datos { grid-template-columns: 1fr 1fr; }
+  .cierre-datos > div:nth-child(2) { border-right: 0; }
+  .cierre-datos > div:nth-child(-n+2) { border-bottom: 1px solid rgb(244 231 201 / 0.18); }
+}
+@media (max-width: 479px) {
+  .cierre-datos { grid-template-columns: 1fr; }
+  .cierre-datos > div { border-right: 0; border-bottom: 1px solid rgb(244 231 201 / 0.18); }
+  .cierre-datos > div:last-child { border-bottom: 0; }
+}
+
+/* Visor de fotos (pop-up) */
+html:has(dialog.visor[open]) { overflow: hidden; }
+dialog.visor {
+  width: min(1080px, 100% - 32px); max-width: none; max-height: calc(100dvh - 32px);
+  padding: 0; border: 0; border-radius: 8px; background: var(--p-bg); color: var(--p-ink); overflow: hidden;
+  box-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.6);
+}
+dialog.visor[open] { opacity: 1; transform: none; transition: opacity 220ms var(--ease-out), transform 280ms var(--ease-out); }
+@starting-style { dialog.visor[open] { opacity: 0; transform: translateY(14px) scale(0.98); } }
+dialog.visor::backdrop { background: rgb(28 32 22 / 0.72); backdrop-filter: blur(3px); }
+.visor__caja { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: calc(100dvh - 32px); }
+.visor__cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 20px 14px 24px; }
+.visor__ante { margin: 0 0 4px; }
+.visor__titulo { margin: 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; }
+.visor__texto { margin: 6px 0 0; color: var(--p-muted); font-size: 15px; }
+.visor__cerrar, .visor__flecha {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--p-ink); background: transparent; color: var(--p-ink);
+  transition: background-color 160ms ease, color 160ms ease, transform 120ms var(--ease-out);
+}
+.visor__cerrar svg, .visor__flecha svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.visor__cerrar:active, .visor__flecha:active { transform: scale(0.95); }
+.visor__escena { position: relative; background: #24251d; height: min(66dvh, 640px); touch-action: pan-y; }
+.visor__foto { margin: 0; position: absolute; inset: 0; overflow: hidden; display: block; animation: visor-foto 320ms var(--ease-out); }
+.visor__foto img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.visor__etiqueta { position: absolute; left: 16px; top: 16px; padding: 7px 12px; background: var(--p-action); color: var(--p-action-ink); font: 700 12px/1 var(--font-text); letter-spacing: 0.08em; text-transform: uppercase; }
+.visor__flecha { position: absolute; top: 50%; translate: 0 -50%; background: rgb(246 238 220 / 0.9); border-color: transparent; }
+.visor__flecha--ant { left: 14px; }
+.visor__flecha--sig { right: 14px; }
+.visor__pie { display: flex; align-items: center; gap: 16px; padding: 12px 20px 16px 24px; min-width: 0; }
+.visor__cuenta { font-variant-numeric: tabular-nums; letter-spacing: 0.08em; font-size: 14px; flex: none; }
+.visor__minis { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; padding: 2px; }
+.visor__mini { flex: none; width: 64px; height: 48px; padding: 0; border: 2px solid transparent; border-radius: 4px; overflow: hidden; background: none; cursor: pointer; opacity: 0.6; transition: opacity 160ms ease, border-color 160ms ease; }
+.visor__mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.visor__mini[aria-current="true"] { opacity: 1; border-color: var(--p-action); }
+@media (hover: hover) and (pointer: fine) {
+  .visor__cerrar:hover { background: var(--p-ink); color: var(--p-bg); }
+  .visor__flecha:hover { background: var(--p-bg); }
+  .visor__mini:hover { opacity: 1; }
+}
+@keyframes visor-foto { from { opacity: 0; transform: scale(0.985); } }
+@media (max-width: 639px) {
+  dialog.visor { width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .visor__caja { max-height: 100dvh; height: 100%; }
+  .visor__escena { height: auto; min-height: 0; }
+  .visor__cab { padding: 14px 14px 10px 18px; }
+  .visor__pie { padding: 10px 14px 14px; }
+  .visor__flecha { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.visor[open] { transition: opacity 150ms ease; }
+  @starting-style { dialog.visor[open] { transform: none; } }
+  .visor__foto, .lineas__ficha { animation: none; }
+}
+
+/* La frase va sobre arena; el proceso, que viene después, sobre crema para que no se peguen */
+.frase { background: color-mix(in oklab, var(--c-arena) 62%, var(--p-bg)); }
+.frase__w { color: color-mix(in oklab, var(--ink) 30%, color-mix(in oklab, var(--c-arena) 62%, var(--p-bg))); }
+#proceso.ground-surface { background: var(--p-bg); }
+/* Sobre la banda arena las hojas necesitan más presencia */
+.frase .hojas-deco--der { opacity: 0.9; }
+.frase .hojas-deco--izq { opacity: 0.75; }
+@media (max-width: 639px) { .frase .hojas-deco--der { width: 120px; opacity: 0.6; } }

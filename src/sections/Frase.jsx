@@ -23,7 +23,10 @@ export default function Frase() {
 
   return (
     <section className="section frase" id="taller" aria-label={frase.etiqueta}>
+      <img className="hojas-deco hojas-deco--der" src={frase.hojas} alt="" aria-hidden="true" />
+      <img className="hojas-deco hojas-deco--izq" src={frase.hojas} alt="" aria-hidden="true" />
       <div className="wrap">
+        <img className="frase__arbol" src={frase.arbol} alt="" width="64" height="51" />
         <p className="t-label">{frase.etiqueta}</p>
         <p className="frase__texto" ref={ref}>
           {palabras.map((p, i) => /^\s+$/.test(p.w)

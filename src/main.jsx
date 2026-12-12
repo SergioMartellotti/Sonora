@@ -1,7 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/work-sans';
-import latinWoff2 from '@fontsource-variable/work-sans/files/work-sans-latin-wght-normal.woff2?url';
+import '@fontsource-variable/lora';
+import '@fontsource-variable/montserrat';
+import latinWoff2 from '@fontsource-variable/lora/files/lora-latin-wght-normal.woff2?url';
 import App from './App.jsx';
 import './app.css';
 

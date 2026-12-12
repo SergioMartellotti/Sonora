@@ -8,7 +8,7 @@ export default function Nav({ links }) {
     <header className={`nav ${abierto ? 'is-open' : ''}`}>
       <div className="wrap nav__bar">
         <a className="skip-link" href="#top">Saltar al contenido</a>
-        <a className="nav__logo logo-sonora" href="#top"><img src={marca.logo} alt="" width="36" height="36" /><span>{marca.nombre.toLowerCase()}</span></a>
+        <a className="nav__logo logo-sonora" href="#top"><img src={marca.logo} alt="" width="40" height="32" /><img className="logo-sonora__palabra" src={marca.logoPalabra} alt="sonora" width="92" height="26" /></a>
         <nav className="nav__links" aria-label="Principal" onClick={() => setAbierto(false)}>
           {links.map((l) => (
             <div className="nav__item" key={l.id}><a className="nav__link" href={`#${l.id}`}>{l.texto}</a></div>
