@@ -57,6 +57,23 @@ export const trabajos = {
   ],
 };
 
+// Trabajo destacado: se pasa de uno a otro con las flechas. Revisar textos con el cliente.
+export const destacado = {
+  antetitulo: 'Proyectos',
+  titulo: 'Trabajo destacado',
+  items: [
+    { proyecto: 'Cocina verde salvia', lugar: 'Mercedes, Bs. As.', estado: 'Terminado e instalado',
+      descripcion: 'Alacenas verde salvia con tiradores de madera, un estante abierto para lo de todos los días y bajo mesadas símil madera. Una cocina con color que sigue siendo cálida.',
+      src: IG + 's11.jpg', pos: '50% 45%', alt: 'Cocina con alacenas verde salvia, estante abierto y bajo mesadas símil madera' },
+    { proyecto: 'Cocina con barra', lugar: 'Mercedes, Bs. As.', estado: 'Terminado e instalado',
+      descripcion: 'Alacenas hasta el techo para ganar guardado y una barra de madera maciza que separa la cocina del comedor sin cerrarla.',
+      src: IG + 's09.jpg', pos: '50% 50%', alt: 'Cocina blanca con alacenas símil madera y una barra de madera maciza' },
+    { proyecto: 'Placar con cajonera', lugar: 'Mercedes, Bs. As.', estado: 'Terminado e instalado',
+      descripcion: 'Un placar pensado de adentro hacia afuera: barral, estantes, seis cajones y lugar para el televisor, todo en un mismo mueble.',
+      src: IG + 's02.jpg', pos: '50% 40%', alt: 'Placar blanco abierto con barral, estantes, cajonera y espacio para el televisor' },
+  ],
+};
+
 export const servicios = {
   titulo: 'Qué hacemos',
   bajada: 'Todo se diseña y se fabrica a medida para cada espacio.',

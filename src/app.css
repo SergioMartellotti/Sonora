@@ -234,3 +234,103 @@ img.foto { object-position: var(--pos, var(--ly-pos, 50% 50%)); }
 
 /* Una foto con versión para celular dentro de una ficha de trabajo */
 .tile__media > picture > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ============================================================
+   Rama experimental: marco desplazado, trabajo destacado
+   y animaciones de aparición
+   ============================================================ */
+
+/* Al ir a una sección desde el menú, que no quede tapada por la barra de arriba */
+/* El título de cada sección queda siempre a la misma distancia debajo de la barra
+   (se descuenta el espacio interno de la sección, que no es igual en todas). */
+main > section:not(.hero) { scroll-margin-top: calc(var(--nav) + 40px - var(--sec-pad)); }
+main > section:not(.hero, .ground-surface, .cultural) + section:not(.ground-surface, .cultural) { scroll-margin-top: calc(var(--nav) + 40px - var(--sec-pad) * 0.5); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Marco: línea fina corrida abajo a la derecha (o a la izquierda), por encima de la foto */
+.marco { position: relative; isolation: isolate; --mx: 24px; --my: 24px; }
+.marco--izquierda { --mx: -24px; }
+.marco::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  border: 1px solid var(--p-accent);
+  transform: translate(var(--mx), var(--my));
+}
+.marco :is(.frame, img) { border-radius: 2px; }
+@media (max-width: 639px) { .marco { --mx: 12px; --my: 14px; } .marco--izquierda { --mx: -12px; } }
+
+/* Trabajo destacado */
+.destacado__caja { display: grid; grid-template-columns: 1.05fr 1fr; align-items: stretch; }
+.destacado__foto { min-height: clamp(440px, 42vw, 620px); }
+.destacado__img { position: absolute; inset: 0; overflow: hidden; border-radius: 2px; animation: dest-foto 700ms var(--ease-out); }
+.destacado__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.destacado__ficha {
+  position: relative; z-index: 2;
+  background: color-mix(in oklab, var(--p-bg), white 75%);
+  padding: clamp(40px, 5vw, 72px) clamp(28px, 5vw, 72px);
+  border-radius: 0 6px 6px 0;
+  box-shadow: 0 24px 60px -30px rgb(30 42 37 / 0.35);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.destacado__banda {
+  align-self: flex-start;
+  margin: 0 0 8px calc(-1 * clamp(28px, 5vw, 72px) - clamp(48px, 6vw, 96px));
+  padding: 0.55em 1em 0.55em 1.5em;
+  background: var(--p-ink); color: var(--p-bg);
+  font-size: clamp(17px, 1.7vw, 24px); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.16em; line-height: 1.2;
+}
+.destacado__datos { margin: 0; }
+.destacado__dato { margin-top: 26px; }
+.destacado__dato dt { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+.destacado__dato dd { margin: 8px 0 0; color: var(--p-muted, #55605a); max-width: 46ch; }
+.destacado__ficha > * { animation: dest-texto 520ms var(--ease-out) both; }
+.destacado__ficha > :nth-child(2) { animation-delay: 60ms; }
+.destacado__ficha > :nth-child(3) { animation-delay: 120ms; }
+.destacado__nav { display: flex; align-items: center; gap: 16px; margin-top: 36px; }
+.destacado__cuenta { font-variant-numeric: tabular-nums; letter-spacing: 0.08em; font-size: 14px; }
+.destacado__flecha {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--p-ink); background: transparent; color: var(--p-ink); cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 120ms var(--ease-out);
+}
+.destacado__flecha svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.destacado__flecha:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .destacado__flecha:hover { background: var(--p-ink); color: var(--p-bg); } }
+@keyframes dest-foto { from { opacity: 0; transform: scale(1.04); } }
+@keyframes dest-texto { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 599px) {
+  .destacado .destacado__foto { aspect-ratio: 1 / 1; }
+  .destacado .destacado__banda { font-size: 14px; letter-spacing: 0.1em; padding: 0.6em 0.9em 0.6em 1.1em; }
+}
+@media (max-width: 899px) {
+  .destacado__caja { grid-template-columns: 1fr; }
+  .destacado__foto { min-height: 0; aspect-ratio: 4 / 3; }
+  .destacado__img { touch-action: pan-y; }
+  /* Las flechas suben junto al nombre del proyecto, apenas debajo de la foto */
+  .destacado__ficha { border-radius: 0 0 6px 6px; padding: 0 22px 32px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: end; }
+  .destacado__banda { grid-column: 1; grid-row: 1; margin: -28px 0 0 -10px; justify-self: start; }
+  .destacado__nav { grid-column: 2; grid-row: 1; margin-top: 12px; gap: 8px; }
+  .destacado__datos { grid-column: 1 / -1; grid-row: 2; }
+  .destacado__flecha { width: 40px; height: 40px; }
+}
+
+/* Aparición al llegar a cada sección (la clase .revelar la pone revelar.js) */
+.revelar:not(.rv-fin) :is(.wrap > :not(.grid, .group, .destacado__caja, .marco), .group > :not(.grid), .grid > :not(.marco), .destacado__caja > :not(.marco)) {
+  transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out);
+  transition-delay: calc(var(--rv-i, 0) * 80ms);
+}
+.revelar:not(.is-visto) :is(.wrap > :not(.grid, .group, .destacado__caja, .marco), .group > :not(.grid), .grid > :not(.marco), .destacado__caja > :not(.marco)) {
+  opacity: 0; transform: translateY(32px);
+}
+/* La foto del marco sube como un telón y después se dibuja la línea */
+.revelar:not(.rv-fin) .marco > * { transition: clip-path 1100ms cubic-bezier(0.77, 0, 0.175, 1) calc(var(--rv-i, 0) * 80ms); }
+.revelar:not(.is-visto) .marco > * { clip-path: inset(100% 0 0 0); }
+.revelar:not(.rv-fin) .marco::after { transition: clip-path 1200ms var(--ease-out) calc(var(--rv-i, 0) * 80ms + 650ms); }
+.revelar:not(.is-visto) .marco::after { clip-path: inset(0 100% 100% 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar:not(.is-visto) :is(.wrap > *, .group > *, .grid > *, .destacado__caja > *) { transform: none; }
+  .revelar:not(.is-visto) .marco > *, .revelar:not(.is-visto) .marco::after { clip-path: none; }
+  .destacado__img, .destacado__ficha > * { animation: none; }
+}

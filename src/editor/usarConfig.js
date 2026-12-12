@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { configInicial, secciones } from '../sections/registro.js';
 
-const CLAVE = 'sonora-config';
+const CLAVE = 'sonora-experimental-config';
 
 // Mezcla lo guardado con el catálogo actual, así una sección nueva aparece aunque haya algo guardado.
 function normalizar(c) {

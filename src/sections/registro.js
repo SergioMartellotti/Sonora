@@ -9,12 +9,14 @@ import Maderas from './Maderas.jsx';
 import Contacto from './Contacto.jsx';
 import Preguntas from './Preguntas.jsx';
 import Cultural from './Cultural.jsx';
+import Destacado from './Destacado.jsx';
 
 export const secciones = {
   hero:      { nombre: 'Portada', componente: Hero, fija: true,
                variantes: { cine: 'Foto con caja oscura', dividido: 'Texto y foto lado a lado', 'foto-arriba': 'Foto arriba, texto abajo' } },
   trabajos:  { nombre: 'Trabajos', menu: 'Trabajos', componente: Trabajos,
                variantes: { grilla: 'Grilla de seis', muro: 'Muro de fotos', filtros: 'Con filtros por tipo' } },
+  destacado: { nombre: 'Trabajo destacado (nuevo)', menu: 'Destacado', componente: Destacado },
   servicios: { nombre: 'Servicios', menu: 'Servicios', componente: Servicios,
                variantes: { 'lista-foto': 'Lista con foto', tarjetas: 'Tarjetas numeradas' } },
   taller:    { nombre: 'Frase del taller', componente: Frase },
@@ -29,7 +31,7 @@ export const secciones = {
 
 // Lo que se ve la primera vez (y al tocar "Volver al original").
 export const configInicial = {
-  orden: ['hero', 'trabajos', 'servicios', 'taller', 'proceso', 'cultural', 'maderas', 'contacto-form', 'preguntas'],
-  activas: { hero: true, trabajos: true, servicios: true, taller: true, proceso: true, cultural: true, maderas: false, 'contacto-form': false, preguntas: true },
+  orden: ['hero', 'trabajos', 'destacado', 'servicios', 'taller', 'proceso', 'cultural', 'maderas', 'contacto-form', 'preguntas'],
+  activas: { hero: true, trabajos: true, destacado: true, servicios: true, taller: true, proceso: true, cultural: true, maderas: false, 'contacto-form': false, preguntas: true },
   variantes: { hero: 'dividido', trabajos: 'grilla', servicios: 'lista-foto', proceso: 'fotos', cultural: 'noche' },
 };

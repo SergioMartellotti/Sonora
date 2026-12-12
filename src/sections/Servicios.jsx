@@ -1,5 +1,5 @@
 import { servicios } from '../content.js';
-import { Foto } from './ui.jsx';
+import { Foto, Marco } from './ui.jsx';
 
 function Lista() {
   return (
@@ -40,9 +40,11 @@ export default function Servicios({ variante }) {
             <div className="section-head"><h2 id="servicios-h">{servicios.titulo}</h2><p>{servicios.bajada}</p></div>
             <Lista />
           </div>
-          <div className="frame frame--photo frame--square span-6 start-7">
-            <Foto f={servicios.foto} className="frame__img" />
-          </div>
+          <Marco className="span-6 start-7">
+            <div className="frame frame--photo frame--square">
+              <Foto f={servicios.foto} className="frame__img" />
+            </div>
+          </Marco>
         </div>
       </div>
     </section>
