@@ -15,13 +15,13 @@ import Productos from './Productos.jsx';
 
 export const secciones = {
   hero:      { nombre: 'Portada', componente: Hero, fija: true,
-               variantes: { cine: 'Foto con caja oscura', dividido: 'Texto y foto lado a lado', 'foto-arriba': 'Foto arriba, texto abajo' } },
+               variantes: { cine: 'Foto con caja verde', dividido: 'Texto y foto lado a lado', 'foto-arriba': 'Foto arriba, texto abajo' } },
   trabajos:  { nombre: 'Trabajos', menu: 'Trabajos', componente: Trabajos,
-               variantes: { grilla: 'Grilla de seis', muro: 'Muro de fotos', filtros: 'Con filtros por tipo' } },
+               variantes: { grilla: 'Grilla', muro: 'Muro de fotos', filtros: 'Con filtros por tipo' } },
   destacado: { nombre: 'Trabajo destacado (nuevo)', menu: 'Destacado', componente: Destacado },
   lineas:    { nombre: 'Líneas de cocina (catálogo)', menu: 'Cocinas', componente: Lineas },
   servicios: { nombre: 'Servicios', menu: 'Servicios', componente: Servicios,
-               variantes: { 'lista-foto': 'Lista con foto', tarjetas: 'Tarjetas numeradas' } },
+               variantes: { 'lista-foto': 'Lista con foto', tarjetas: 'Tarjetas' } },
   taller:    { nombre: 'Frase del taller', componente: Frase },
   proceso:   { nombre: 'Proceso', menu: 'Proceso', componente: Proceso },
   productos: { nombre: 'Objetos Sonora (próximamente)', menu: 'Objetos', componente: Productos },

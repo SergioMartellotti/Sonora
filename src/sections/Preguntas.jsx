@@ -1,16 +1,18 @@
 import { preguntas } from '../content.js';
+import { Encabezado } from './ui.jsx';
 
 export default function Preguntas() {
   return (
-    <section className="section" id="preguntas" aria-labelledby="preguntas-h">
-      <div className="wrap">
-        <div className="grid grid--top">
-          <div className="span-5 section-head"><h2 id="preguntas-h">{preguntas.titulo}</h2><p className="muted">{preguntas.bajada}</p></div>
-          <div className="faq span-6 start-7">
-            {preguntas.items.map((q) => (
-              <div key={q.p} className="faq__item"><h3>{q.p}</h3><p>{q.r}</p></div>
-            ))}
-          </div>
+    <section className="seccion fondo-papel" id="preguntas" aria-labelledby="preguntas-h">
+      <div className="ancho preguntas">
+        <Encabezado id="preguntas-h" titulo={preguntas.titulo} bajada={preguntas.bajada} />
+        <div className="preguntas__lista entra">
+          {preguntas.items.map((q, i) => (
+            <details key={q.p} open={i === 0}>
+              <summary>{q.p}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary>
+              <p>{q.r}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

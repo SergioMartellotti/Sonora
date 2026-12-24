@@ -1,60 +1,78 @@
-import { useRef, useState } from 'react';
-import { lineas, linkWhatsapp } from '../content.js';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { lineas } from '../content.js';
+import { usarMedia } from '../usarMedia.js';
+import { BotonWhatsapp, Encabezado, Foto } from './ui.jsx';
+import Muestra from './Muestra.jsx';
 
-// Líneas de cocina, del catálogo de Sonora: una lista a la izquierda y la ficha de la línea elegida a la derecha.
-export default function Lineas() {
-  const [i, setI] = useState(0);
-  const ficha = useRef(null);
-  // En el celular la ficha queda debajo de la lista: al elegir una línea, la página baja hasta ella.
-  const elegir = (k) => {
-    setI(k);
-    if (matchMedia('(max-width: 899px)').matches) {
-      const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      requestAnimationFrame(() => ficha.current?.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' }));
-    }
-  };
-  const l = lineas.items[i];
-  const dos = (n) => String(n).padStart(2, '0');
+// ['Alta resistencia', 'Ergonomía'] => 'Alta resistencia, ergonomía.'
+const enFrase = (lista) => `${lista.map((t, i) => (i ? t[0].toLowerCase() + t.slice(1) : t)).join(', ')}.`;
+
+function Ficha({ l }) {
   return (
-    <section className="section lineas" id="lineas" aria-labelledby="lineas-h">
-      <img className="hojas-deco hojas-deco--der" src={lineas.hojas} alt="" aria-hidden="true" />
-      <div className="wrap">
-        <div className="lineas__caja">
-          <div className="lineas__lado">
-          <div className="section-head lineas__head">
-            <p className="t-label">{lineas.antetitulo}</p>
-            <h2 id="lineas-h">{lineas.titulo}</h2>
-            <p>{lineas.bajada}</p>
-          </div>
-          <div className="lineas__lista" role="tablist" aria-label="Líneas de cocina">
-            {lineas.items.map((x, k) => (
-              <button key={x.nombre} type="button" role="tab" aria-selected={k === i} aria-controls="linea-ficha"
-                className="lineas__item" onClick={() => elegir(k)}>
-                <span className="lineas__num">{dos(k + 1)}</span>
-                <span className="lineas__nombre">{x.corto}</span>
-                <span className="lineas__perfil">{x.perfil}</span>
-              </button>
-            ))}
-          </div>
-          </div>
-          <article className="lineas__ficha" id="linea-ficha" role="tabpanel" key={i} ref={ficha}>
-            {l.foto && (
-              <div className="frame frame--photo lineas__foto"><img className="frame__img" src={l.foto.src} alt={l.foto.alt} loading="lazy" /></div>
-            )}
-            <p className="lineas__ante">Línea {dos(i + 1)}</p>
-            <h3 className="lineas__titulo">{l.nombre}</h3>
-            <p className="lineas__texto">{l.texto}</p>
-            <div className="lineas__mat">
-              <p className="lineas__mat-t">Materiales y terminaciones</p>
-              <dl>{l.materiales.map(([k, v]) => <div key={k}><dt>{k}:</dt> <dd>{v}</dd></div>)}</dl>
-            </div>
-            <ul className="chips">{l.etiquetas.map((t) => <li key={t}>{t}</li>)}</ul>
-            <div className="lineas__pie">
-              <span className="lineas__apertura"><b>Apertura:</b> {l.apertura}</span>
-              <a className="btn btn--secondary" href={linkWhatsapp(`Hola Sonora, quiero consultar por una cocina de la línea ${l.corto}`)} target="_blank" rel="noopener">Consultar por esta línea</a>
-            </div>
-          </article>
+    <>
+      <div className="linea__muestras">
+        {l.foto && <div className="linea__foto"><Foto f={l.foto} sizes="(min-width: 960px) 300px, 90vw" /></div>}
+        {l.muestras.map(([nombre, tono, tipo]) => <Muestra key={nombre} nombre={nombre} tono={tono} tipo={tipo} />)}
+      </div>
+      <div className="linea__cuerpo">
+        <div>
+          <p className="linea__nombre">{l.nombre}</p>
+          <p className="linea__resumen">{l.perfil}</p>
+          <p>{l.texto}</p>
         </div>
+        <dl className="datos">
+          <div><dt>Apertura</dt><dd>{l.apertura}</dd></div>
+          {l.materiales.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+      <div className="linea__pie">
+        <BotonWhatsapp texto={lineas.accion} estilo="contorno" mensaje={`Hola Sonora, quiero consultar por una cocina de la línea ${l.corto}`} />
+        <p className="etiquetas">{enFrase(l.etiquetas)}</p>
+      </div>
+    </>
+  );
+}
+
+// Líneas de cocina del catálogo. En la compu, la lista a la izquierda y la ficha elegida a la derecha;
+// en el celular, cada ficha se abre debajo de su nombre.
+export default function Lineas() {
+  const [elegida, setElegida] = useState(0);
+  const enCompu = usarMedia('(min-width: 960px)');
+  const abierta = enCompu ? Math.max(elegida, 0) : elegida;   // en la compu siempre hay una a la vista
+  const antes = useRef(null);
+
+  const elegir = (k, e) => {
+    antes.current = { boton: e.currentTarget, y: e.currentTarget.getBoundingClientRect().top };
+    setElegida(!enCompu && k === abierta ? -1 : k);
+  };
+  // En el celular, la ficha que se cierra más arriba correría la página: se compensa para que lo tocado no se mueva.
+  useLayoutEffect(() => {
+    if (!antes.current) return;
+    const { boton, y } = antes.current;
+    antes.current = null;
+    const corrimiento = boton.getBoundingClientRect().top - y;
+    if (Math.abs(corrimiento) > 1) window.scrollBy({ top: corrimiento, behavior: 'instant' });
+  }, [elegida]);
+
+  return (
+    <section className="seccion fondo-crema" id="lineas" aria-labelledby="lineas-h">
+      <div className="ancho lineas">
+        <Encabezado id="lineas-h" titulo={lineas.titulo} bajada={lineas.bajada} />
+        <ul className="lineas__lista" role="list">
+          {lineas.items.map((l, k) => (
+            <li key={l.corto} className={k === abierta ? 'is-abierta' : ''}>
+              <h3>
+                <button type="button" className="linea" id={`linea-b${k}`} aria-expanded={k === abierta} aria-controls={`linea-${k}`}
+                  onClick={(e) => elegir(k, e)}>
+                  <span className="linea__corto">{l.corto}</span>
+                  <span className="linea__perfil">{l.perfil}</span>
+                </button>
+              </h3>
+              <div className="linea__ficha" id={`linea-${k}`} role="region" aria-labelledby={`linea-b${k}`}><Ficha l={l} /></div>
+            </li>
+          ))}
+        </ul>
+        <p className="lineas__nota">{lineas.nota}</p>
       </div>
     </section>
   );

@@ -1,24 +1,40 @@
 import { useEffect, useState } from 'react';
 import { configInicial, secciones } from '../sections/registro.js';
 
-const CLAVE = 'sonora-experimental-config';
+const CLAVE = 'sonora-opciones';
 
 // Mezcla lo guardado con el catálogo actual, así una sección nueva aparece aunque haya algo guardado.
 function normalizar(c) {
-  const orden = [...(c.orden || []).filter((id) => secciones[id]), ...Object.keys(secciones).filter((id) => !(c.orden || []).includes(id))];
+  const elegido = c.orden?.length ? c.orden : configInicial.orden;
   return {
-    orden,
+    orden: [...elegido.filter((id) => secciones[id]), ...Object.keys(secciones).filter((id) => !elegido.includes(id))],
     activas: { ...configInicial.activas, ...c.activas },
     variantes: { ...configInicial.variantes, ...c.variantes },
   };
 }
 
+const INICIAL = normalizar(configInicial);
+const esInicial = (c) => JSON.stringify(c) === JSON.stringify(INICIAL);
+
+// Lo que se eligió en este navegador con el panel, o null si está como al principio.
+export function leerEleccion() {
+  try {
+    const c = normalizar(JSON.parse(localStorage.getItem(CLAVE)));
+    return esInicial(c) ? null : c;
+  } catch { return null; }
+}
+
 export function usarConfig() {
-  const [config, setConfig] = useState(() => {
-    try { return normalizar(JSON.parse(localStorage.getItem(CLAVE)) || configInicial); }
-    catch { return normalizar(configInicial); }
-  });
-  useEffect(() => { localStorage.setItem(CLAVE, JSON.stringify(config)); }, [config]);
+  const [config, setConfig] = useState(() => leerEleccion() || INICIAL);
+
+  // Se guarda solo si se cambió algo: si no, quien ya entró una vez seguiría viendo la versión vieja después de publicar otra.
+  // Con el almacenamiento bloqueado (algunos navegadores en modo privado) falla, y la elección dura lo que la visita.
+  useEffect(() => {
+    try {
+      if (esInicial(config)) localStorage.removeItem(CLAVE);
+      else localStorage.setItem(CLAVE, JSON.stringify(config));
+    } catch { /* no se guarda */ }
+  }, [config]);
 
   const acciones = {
     alternar: (id) => setConfig((c) => ({ ...c, activas: { ...c.activas, [id]: !c.activas[id] } })),
@@ -30,7 +46,7 @@ export function usarConfig() {
       [orden[i], orden[j]] = [orden[j], orden[i]];
       return { ...c, orden };
     }),
-    reiniciar: () => setConfig(normalizar(configInicial)),
+    reiniciar: () => setConfig(INICIAL),
     cargar: (c) => setConfig(normalizar(c)),
   };
   return [config, acciones];

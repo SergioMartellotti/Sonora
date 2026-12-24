@@ -1,5 +1,5 @@
-# Publica la web en GitHub Pages cada vez que se sube algo a la rama main.
-# Una sola vez, en GitHub: Settings → Pages → Source: "GitHub Actions".
+# Publica el sitio en GitHub Pages cada vez que se sube algo a main.
+# Antes de la primera vez: en GitHub, Settings > Pages > Build and deployment > Source: «GitHub Actions».
 name: Publicar en GitHub Pages
 
 on:
@@ -17,26 +17,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  publicar:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
+      - id: publicacion
         uses: actions/deploy-pages@v4
