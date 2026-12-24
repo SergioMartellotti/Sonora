@@ -1,14 +1,17 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/lora';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import '@fontsource-variable/libre-baskerville';
 import '@fontsource-variable/montserrat';
-import latinWoff2 from '@fontsource-variable/lora/files/lora-latin-wght-normal.woff2?url';
+import '@fontsource/bree-serif';
 import App from './App.jsx';
+import { leerEleccion } from './editor/usarConfig.js';
 import './app.css';
 
-// La letra del título se pide enseguida, antes de que la portada arme su animación.
-const pre = document.createElement('link');
-Object.assign(pre, { rel: 'preload', as: 'font', type: 'font/woff2', href: latinWoff2, crossOrigin: 'anonymous' });
-document.head.appendChild(pre);
+const raiz = document.getElementById('root');
 
-createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>);
+// La versión publicada ya viene dibujada (pagina-armada.js) y React sigue desde ahí.
+// Si en este navegador se eligió otra cosa en el panel, se dibuja de nuevo.
+const dibujada = raiz.hasChildNodes() && !leerEleccion();
+const app = <StrictMode><App dibujada={dibujada} /></StrictMode>;
+if (dibujada) hydrateRoot(raiz, app);
+else createRoot(raiz).render(app);

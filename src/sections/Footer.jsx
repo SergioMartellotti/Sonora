@@ -1,44 +1,37 @@
 import { marca, cierre, cultural } from '../content.js';
-import { BotonWhatsapp } from './ui.jsx';
+import { BotonWhatsapp, unir } from './ui.jsx';
+import { Copa, Logo } from './marca.jsx';
 
 export default function Footer({ links }) {
   return (
-    <footer className="footer closing" id="contact" aria-labelledby="close-h">
-      <div className="wrap">
-        <div className="closing__cta cierre-banda">
-          <img className="hojas-deco hojas-deco--der" src={marca.hojas} alt="" aria-hidden="true" />
-          <div className="section-head"><h2 id="close-h">{cierre.titulo}</h2><p>{cierre.bajada}</p></div>
-          <BotonWhatsapp grande />
-          <dl className="cierre-datos">
-            <div><dt>WhatsApp directo</dt><dd>{marca.telefono}</dd></div>
+    <footer id="contacto">
+      <section className="cierre" aria-labelledby="cierre-h">
+        <Copa className="copa--cierre entra-copa" />
+        <div className="ancho">
+          <h2 id="cierre-h">{unir(cierre.titulo)}</h2>
+          <p className="bajada">{cierre.bajada}</p>
+          <div className="cierre__cta"><BotonWhatsapp estilo="claro" /></div>
+          <dl className="cierre__datos">
+            <div><dt>Teléfono</dt><dd><a href={`tel:+${marca.whatsapp}`}>{marca.telefono}</a></dd></div>
             <div><dt>Instagram</dt><dd><a href={marca.instagram} target="_blank" rel="noopener">@sonora.diseno</a></dd></div>
             <div><dt>Mail</dt><dd><a href={`mailto:${marca.email}`}>{marca.email}</a></dd></div>
             <div><dt>Taller</dt><dd>{marca.zona}</dd></div>
           </dl>
         </div>
-        <div className="closing__links">
-          <div className="grid">
-            <div className="span-4 stack-4">
-              <a className="nav__logo logo-sonora" href="#top"><img src={marca.logo} alt="" width="40" height="32" /><img className="logo-sonora__palabra" src={marca.logoPalabra} alt="sonora" width="92" height="26" /></a>
-              <p className="footer__lede">{marca.lema}</p>
-              <p className="footer__lede">{marca.zona}</p>
-            </div>
-            <div className="span-3 start-6 footer__col">
-              <h3>Instagram</h3>
-              <ul>
-                <li><a href={marca.instagram} target="_blank" rel="noopener">@sonora.diseno</a></li>
-                <li><a href={cultural.instagram} target="_blank" rel="noopener">@culturalsonora</a></li>
-              </ul>
-            </div>
-            <div className="span-4 start-9 footer__col">
-              <h3>Secciones</h3>
-              <ul>{links.map((l) => <li key={l.id}><a href={`#${l.id}`}>{l.texto}</a></li>)}</ul>
-            </div>
+      </section>
+      <div className="pie">
+        <div className="ancho">
+          <div className="pie__marca">
+            <a href="#top" aria-label={`${marca.nombre}, volver al inicio`}><Logo /></a>
+            <p>{marca.lema}</p>
           </div>
-          <div className="footer__legal">
-            <span>&copy; {new Date().getFullYear()} {marca.nombreCompleto}</span>
-            <span className="credits">{cierre.creditos}</span>
-          </div>
+          <nav aria-label="Secciones, al pie">
+            <ul role="list">
+              {links.map((l) => <li key={l.id}><a href={`#${l.id}`}>{l.texto}</a></li>)}
+              <li><a href={cultural.instagram} target="_blank" rel="noopener">@culturalsonora</a></li>
+            </ul>
+          </nav>
+          <p className="pie__legal">© {marca.nombreCompleto}. {cierre.creditos}</p>
         </div>
       </div>
     </footer>

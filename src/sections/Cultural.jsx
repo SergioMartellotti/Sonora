@@ -1,77 +1,49 @@
 import { cultural } from '../content.js';
-import { Flecha, Foto as FotoBase } from './ui.jsx';
+import { Foto, unir } from './ui.jsx';
+import { FirmaCultural } from './marca.jsx';
 
-// Componente "Sonora Cultural": la noche mensual en el taller.
-
-function Encabezado() {
+// Una noche en la lista de fechas.
+function Fecha({ f }) {
   return (
-    <div className="cultural__head stack-4">
-      <img className="cultural__logo" src={cultural.logo} alt="" width="134" height="106" />
-      <p className="cultural__marca"><span className="cultural__firma">Sonora</span> Carpintería Cultural</p>
-      <h2 id="cultural-h">{cultural.titulo}</h2>
-      <p className="cultural__texto">{cultural.texto}</p>
-      <ul className="cultural__ejes">
-        {cultural.ejes.map((e) => <li key={e}>{e}</li>)}
-        <li>{cultural.lugar}</li>
-      </ul>
-    </div>
+    <li className="cultural__fecha">
+      <span className="cultural__dia">{f.fecha}</span>
+      <span><strong>{f.artista}</strong>{f.detalle}{f.hora && `. ${f.hora}, entrada ${f.entrada}`}</span>
+    </li>
   );
 }
 
-function Fechas() {
-  const p = cultural.proxima;
-  return (
-    <div className="cultural__fechas">
-      {p ? (
-        <>
-          <h3>Próxima fecha</h3>
-          <div className="cultural__fecha cultural__fecha--proxima">
-            <span className="cultural__dia">{p.fecha}</span>
-            <div><strong>{p.artista}</strong><span>{p.detalle} · {p.hora} · Entrada {p.entrada}</span></div>
-          </div>
-        </>
-      ) : (
-        <>
-          <h3>Últimas noches</h3>
-          {cultural.ultimas.map((f) => (
-            <div className="cultural__fecha" key={f.fecha}>
-              <span className="cultural__dia">{f.fecha}</span>
-              <div><strong>{f.artista}</strong><span>{f.detalle}</span></div>
-            </div>
-          ))}
-        </>
-      )}
-      <a className="btn btn--primary cultural__btn" href={cultural.instagram} target="_blank" rel="noopener">
-        {cultural.accion}<Flecha />
-      </a>
-    </div>
-  );
-}
-
-function Foto({ f, className = '' }) {
-  return (
-    <figure className={`cultural__foto m-zoom ${className}`}>
-      <FotoBase f={f} />
-      {f.credito && <small className="cultural__credito">{f.credito}</small>}
-    </figure>
-  );
-}
-
-// Estilo afiche (colores y letras de los afiches) con el collage de tres fotos.
+// Sonora Cultural, la noche mensual en el taller. Tiene su propia estética, la de sus afiches:
+// papel, Bree Serif, petróleo y un marco amarillo con tres fotos.
 export default function Cultural() {
   const [grande, ...chicas] = cultural.fotos;
+  const fechas = cultural.proxima ? [cultural.proxima] : cultural.ultimas;
   return (
-    <section className="section cultural cultural--afiche" id="cultural" aria-labelledby="cultural-h" style={{ '--hm': 2 }}>
-      <div className="wrap">
-        <div className="grid grid--top">
-          <div className="span-5 stack-6">
-            <Encabezado />
-            <Fechas />
+    <section className="seccion cultural" id="cultural" aria-labelledby="cultural-h">
+      <div className="ancho cultural__fila">
+        <div className="cultural__texto">
+          <div className="cultural__marca entra">
+            <img src={cultural.logo} alt="" width="134" height="106" loading="lazy" />
+            <p><FirmaCultural /><span className="solo-lector">Sonora</span> Carpintería Cultural</p>
           </div>
-          <div className="span-6 start-7 cultural__collage cultural__marco">
-            <Foto f={grande} className="cultural__foto--ancha" />
-            {chicas.map((f) => <Foto key={f.src} f={f} />)}
+          <header className="encabezado entra">
+            <h2 id="cultural-h">{unir(cultural.titulo)}</h2>
+            <p>{cultural.texto}</p>
+          </header>
+          <ul className="cultural__ejes entra" role="list">{cultural.ejes.map((e) => <li key={e}>{e}</li>)}</ul>
+          <div className="entra">
+            <h3>{cultural.proxima ? 'Próxima fecha' : 'Últimas noches'}</h3>
+            <ul role="list">{fechas.map((f) => <Fecha key={f.fecha} f={f} />)}</ul>
           </div>
+          <a className="boton entra" href={cultural.instagram} target="_blank" rel="noopener">{cultural.accion}</a>
+        </div>
+        <div className="cultural__cuadro entra-foto">
+          <figure className="cultural__grande"><Foto f={grande} sizes="(min-width: 960px) 600px, 90vw" /></figure>
+          {chicas.map((f) => (
+            <figure key={f.src}>
+              <Foto f={f} sizes="(min-width: 960px) 300px, 45vw" />
+              {f.credito && <figcaption>{f.credito}</figcaption>}
+            </figure>
+          ))}
         </div>
       </div>
     </section>

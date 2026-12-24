@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { paginaArmada } from './pagina-armada.js';
 
-// base './': las rutas quedan relativas, así funciona también en GitHub Pages (usuario.github.io/repo/).
-// optimizeDeps.entries: Vite solo revisa index.html (no las páginas de ejemplo del kit en public/assets).
-export default defineConfig({ base: './', plugins: [react()], optimizeDeps: { entries: ['index.html'] } });
+// base './': las rutas quedan relativas, así anda en GitHub Pages (usuario.github.io/Sonora/) y también con dominio propio.
+export default defineConfig({ base: './', plugins: [react(), paginaArmada()] });

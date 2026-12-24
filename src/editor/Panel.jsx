@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { secciones } from '../sections/registro.js';
 
 // Panel para elegir secciones. Se abre con el botón "Opciones" o con ?editar en la dirección.
 // Para la versión final del cliente, poné MOSTRAR_PANEL en false en App.jsx.
 export default function Panel({ config, acciones }) {
-  const [abierto, setAbierto] = useState(new URLSearchParams(location.search).has('editar'));
+  const [abierto, setAbierto] = useState(false);
   const [copiado, setCopiado] = useState(false);
+  useEffect(() => { if (new URLSearchParams(location.search).has('editar')) setAbierto(true); }, []);
 
   function copiar() {
     navigator.clipboard.writeText(JSON.stringify(config, null, 2)).then(() => {
@@ -23,7 +24,7 @@ export default function Panel({ config, acciones }) {
   }
   return (
     <aside className="opciones" aria-label="Opciones de la página">
-      <div className="opciones__head">
+      <div className="opciones__cab">
         <strong>Secciones de la página</strong>
         <button type="button" className="opciones__x" aria-label="Cerrar opciones" onClick={() => setAbierto(false)}>×</button>
       </div>
@@ -32,8 +33,8 @@ export default function Panel({ config, acciones }) {
           const s = secciones[id];
           const activa = s.fija || config.activas[id];
           return (
-            <li key={id} className={activa ? '' : 'is-off'}>
-              <label className="opciones__toggle">
+            <li key={id} className={activa ? '' : 'is-apagada'}>
+              <label>
                 <input type="checkbox" checked={activa} disabled={s.fija} onChange={() => acciones.alternar(id)} />
                 <span>{s.nombre}</span>
               </label>

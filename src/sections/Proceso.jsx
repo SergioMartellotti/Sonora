@@ -1,21 +1,25 @@
 import { proceso } from '../content.js';
-import { Foto } from './ui.jsx';
+import { Encabezado, Foto, unir } from './ui.jsx';
 
-// Los pasos del trabajo, cada uno con su foto.
+// Los tres pasos del trabajo, marcados sobre una regla de carpintero.
 export default function Proceso() {
   return (
-    <section className="section ground-surface" id="proceso" aria-labelledby="proceso-h" style={{ '--hm': 2 }}>
-      <div className="wrap">
-        <div className="section-head"><h2 id="proceso-h">{proceso.titulo}</h2></div>
-        <div className="grid">
-          {proceso.pasos.map((p, i) => (
-            <article key={p.titulo} className="card card--row card--open span-4">
-              <span className="step-num">{i + 1}</span>
-              <h3>{p.titulo}</h3>
-              <p>{p.texto}</p>
-              <div className="panel"><Foto f={p} className="frame__img" /></div>
-            </article>
-          ))}
+    <section className="seccion fondo-papel" id="proceso" aria-labelledby="proceso-h">
+      <div className="ancho">
+        <Encabezado id="proceso-h" titulo={proceso.titulo} />
+        <div className="proceso">
+          <ol className="pasos" role="list">
+            {proceso.pasos.map((p, i) => (
+              <li key={p.titulo} className="paso">
+                <span className="paso__num" aria-hidden="true">{i + 1}</span>
+                <div className="paso__foto entra-foto"><Foto f={p.foto} sizes="(min-width: 760px) 32vw, 90vw" /></div>
+                <div className="entra">
+                  <h3>{unir(p.titulo)}</h3>
+                  <p>{p.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

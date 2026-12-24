@@ -1,68 +1,84 @@
-import { servicios } from '../content.js';
-import { Foto, Marco } from './ui.jsx';
+import { useState } from 'react';
+import { servicios, linkWhatsapp } from '../content.js';
+import { Encabezado, Foto, Marco } from './ui.jsx';
 import { Icono } from './iconos.jsx';
 import { abrirVisor } from './Visor.jsx';
 
-const verFotos = (s) => s.galeria && abrirVisor({ antetitulo: 'Qué hacemos', titulo: s.nombre, texto: s.linea, fotos: s.galeria });
-const Mas = () => (
-  <span className="servicio-mas" aria-hidden="true">Ver fotos
-    <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-  </span>
-);
+// Un servicio con fotos abre el visor. Uno sin fotos es un link a WhatsApp con la consulta escrita.
+function Fila({ s, className, children, ...resto }) {
+  if (!s.galeria) {
+    return <a className={className} href={linkWhatsapp(s.mensaje)} target="_blank" rel="noopener" {...resto}>{children}</a>;
+  }
+  const ver = () => abrirVisor({
+    titulo: s.nombre, texto: s.linea, fotos: s.galeria, mensaje: `Hola Sonora, quiero consultar por ${s.nombre.toLowerCase()}`,
+  });
+  return <button type="button" className={className} onClick={ver} {...resto}>{children}</button>;
+}
 
-function Lista() {
+const accion = (s) => (s.galeria ? (s.galeria.length > 1 ? `Ver ${s.galeria.length} fotos` : 'Ver la foto') : 'Consultar');
+
+// "lista-foto" (la elegida): al pasar por cada servicio cambia la foto de al lado.
+function ListaConFoto() {
+  const [activo, setActivo] = useState(0);
+  const mostrar = (i) => { if (servicios.items[i].foto) setActivo(i); };
   return (
-    <ul className="rows">
-      {servicios.items.map((s) => (
-        <li key={s.nombre}>
-          <button type="button" className="servicio-fila" onClick={() => verFotos(s)}>
-            <span className="servicio-icono"><Icono nombre={s.icono} /></span>
-            <span className="servicio-fila__txt"><span className="rows__name">{s.nombre}</span><span className="servicio-fila__linea">{s.linea}</span></span>
-            <Mas />
-          </button>
-        </li>
-      ))}
-    </ul>
+    <div className="servicios">
+      <div>
+        <Encabezado id="servicios-h" titulo={servicios.titulo} bajada={servicios.bajada} />
+        <ul className="servicios__lista" role="list">
+          {servicios.items.map((s, i) => (
+            <li key={s.nombre} className="entra">
+              <Fila s={s} className={`servicio ${s.foto ? 'servicio--con-foto' : ''}`} onPointerEnter={() => mostrar(i)} onFocus={() => mostrar(i)}>
+                <Icono nombre={s.icono} />
+                <span className="servicio__texto">
+                  <span className="servicio__nombre">{s.nombre}</span>
+                  <span>{s.linea}</span>
+                </span>
+                <span className="servicio__accion">{accion(s)}</span>
+                {s.foto && <span className="servicio__mini"><Foto f={s.foto} sizes="72px" /></span>}
+              </Fila>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Marco className="servicios__marco">
+        <div className="servicios__foto entra-foto" aria-hidden="true">
+          <div>
+            {servicios.items.map((s, i) => s.foto && (
+              <Foto key={s.nombre} f={s.foto} sizes="460px" className={i === activo ? 'is-activa' : ''} />
+            ))}
+          </div>
+        </div>
+      </Marco>
+    </div>
+  );
+}
+
+// "tarjetas": sin foto al lado; cada servicio en su tarjeta.
+function Tarjetas() {
+  return (
+    <>
+      <Encabezado id="servicios-h" titulo={servicios.titulo} bajada={servicios.bajada} />
+      <ul className="tarjetas" role="list">
+        {servicios.items.map((s) => (
+          <li key={s.nombre} className="entra">
+            <Fila s={s} className="tarjeta">
+              <Icono nombre={s.icono} />
+              <span className="servicio__nombre">{s.nombre}</span>
+              <span>{s.linea}</span>
+              <span className="servicio__accion">{accion(s)}</span>
+            </Fila>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
 export default function Servicios({ variante }) {
-  // Variante "tarjetas": sin foto, los servicios en tarjetas de a tres.
-  if (variante === 'tarjetas') {
-    return (
-      <section className="section" id="servicios" aria-labelledby="servicios-h">
-        <div className="wrap">
-          <div className="section-head"><h2 id="servicios-h">{servicios.titulo}</h2><p>{servicios.bajada}</p></div>
-          <div className="grid">
-            {servicios.items.map((s, i) => (
-              <button type="button" key={s.nombre} className="card servicio-card span-4" onClick={() => verFotos(s)}>
-                <div className="servicio-card__top"><span className="servicio-icono servicio-icono--grande"><Icono nombre={s.icono} /></span><span className="servicio-card__num">{String(i + 1).padStart(2, '0')}</span></div>
-                <h3>{s.nombre}</h3>
-                <p>{s.linea}</p>
-              <Mas />
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
-  // Variante "lista con foto" (por defecto).
   return (
-    <section className="section" id="servicios" aria-labelledby="servicios-h" style={{ '--hm': 2 }}>
-      <div className="wrap">
-        <div className="grid grid--top fill">
-          <div className="span-5">
-            <div className="section-head"><h2 id="servicios-h">{servicios.titulo}</h2><p>{servicios.bajada}</p></div>
-            <Lista />
-          </div>
-          <Marco className="span-6 start-7">
-            <div className="frame frame--photo frame--square">
-              <Foto f={servicios.foto} className="frame__img" />
-            </div>
-          </Marco>
-        </div>
-      </div>
+    <section className="seccion fondo-papel" id="servicios" aria-labelledby="servicios-h">
+      <div className="ancho">{variante === 'tarjetas' ? <Tarjetas /> : <ListaConFoto />}</div>
     </section>
   );
 }

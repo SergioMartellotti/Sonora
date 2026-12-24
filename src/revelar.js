@@ -1,64 +1,84 @@
 import { useEffect } from 'react';
 
-// Animación de aparición: cada sección (menos la portada) entra cuando llega a la pantalla.
-// Al tocar un link del menú (o cualquier link "#seccion"), la sección de destino se esconde
-// y vuelve a entrar cuando termina el desplazamiento: la animación se repite sin recargar la página.
-
-const PIEZAS = [
-  '.wrap > :not(.grid, .group, .destacado__caja, .marco)',
-  '.group > :not(.grid)',
-  '.grid > :not(.marco)',
-  '.destacado__caja > :not(.marco)',
-].join(', ');
-
-function preparar(sec) {
-  sec.querySelectorAll(PIEZAS).forEach((el, i) => el.style.setProperty('--rv-i', Math.min(i, 8)));
-  sec.querySelectorAll('.marco').forEach((el, i) => el.style.setProperty('--rv-i', Math.min(i + 1, 8)));
-}
-
-function mostrar(sec) {
-  preparar(sec);
-  sec.classList.add('is-visto');
-  clearTimeout(sec._rvFin);
-  sec._rvFin = setTimeout(() => sec.classList.add('rv-fin'), 2200);   // después, los hover vuelven a su ritmo
-}
-
-function esconder(sec) {
-  clearTimeout(sec._rvFin);
-  sec.classList.add('rv-fin');          // sin transición: se esconde de golpe
-  sec.classList.remove('is-visto');
-  void sec.offsetWidth;
-  sec.classList.remove('rv-fin');
-}
+// Aparición: cada pieza marcada entra cuando llega a la pantalla (los estilos están en app.css, "Aparición").
+//   .entra        texto: se aclara
+//   .entra-foto   foto: se abre como una puerta corrediza
+//   .entra-linea  la línea fina de los marcos: se dibuja
+//   .entra-copa   las hojas del árbol: crecen desde donde nacen
+// Al tocar un link "#seccion", las piezas de esa sección se esconden y vuelven a entrar al llegar.
+// Si se pasa rápido (arrastrando la barra o con un envión), se muestran sin animación: si no, se vería la página vacía.
+const PIEZAS = '.entra, .entra-foto, .entra-linea, .entra-copa';
+const RAPIDO = 2.5;   // píxeles por milisegundo
 
 export function usarRevelar(clave) {
   useEffect(() => {
-    const secciones = [...document.querySelectorAll('main > section:not(.hero)')];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const esperan = new Set();
+    const soltar = (p) => { esperan.delete(p); obs.unobserve(p); };
+    const esperar = (p) => { esperan.add(p); obs.observe(p); };
+
+    // Se marca con un atributo y no con una clase: React reescribe las clases al actualizar y la borraría.
     const obs = new IntersectionObserver((entradas) => {
-      entradas.forEach((e) => {
-        if (!e.isIntersecting) return;
-        obs.unobserve(e.target);
-        mostrar(e.target);
+      entradas.filter((e) => e.isIntersecting && esperan.has(e.target)).forEach((e, turno) => {
+        soltar(e.target);
+        e.target.style.setProperty('--turno', Math.min(turno, 6));
+        e.target.dataset.visto = '';
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
-    secciones.forEach((s) => {
-      s.classList.add('revelar');
-      if (!s.classList.contains('is-visto')) obs.observe(s);
-    });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    const mostrarYa = (hasta) => {
+      [...esperan].filter((p) => p.getBoundingClientRect().top < hasta).forEach((p) => {
+        soltar(p);
+        p.classList.add('sin-transicion');
+        p.dataset.visto = '';
+      });
+    };
+
+    document.querySelectorAll(PIEZAS).forEach((p) => { if (!('visto' in p.dataset)) esperar(p); });
+    // Lo que ya está a la vista se queda como está: si no, al recargar en el medio de la página desaparecería y volvería a entrar.
+    mostrarYa(window.innerHeight);
+    document.documentElement.classList.add('con-aparicion');
+
+    let y = window.scrollY;
+    let t = performance.now();
+    const alDesplazar = () => {
+      const ahora = performance.now();
+      if (ahora - t < 4) return;
+      const velocidad = Math.abs(window.scrollY - y) / Math.min(ahora - t, 50);   // el tope, para el primer movimiento después de una pausa
+      y = window.scrollY;
+      t = ahora;
+      if (velocidad > RAPIDO) mostrarYa(window.innerHeight * 2);   // hasta una pantalla más abajo de lo que se ve
+    };
 
     const alTocar = (ev) => {
-      const a = ev.target.closest('a[href^="#"]');
-      if (!a) return;
-      const destino = document.getElementById(a.getAttribute('href').slice(1));
-      if (!destino || !destino.classList.contains('revelar')) return;
-      obs.unobserve(destino);
-      esconder(destino);
+      const href = ev.target.closest?.('a[href^="#"]')?.getAttribute('href');
+      const destino = href?.length > 1 && document.getElementById(href.slice(1));
+      if (!destino || destino.tagName === 'MAIN') return;
+      const piezas = [...destino.querySelectorAll(PIEZAS)];
+      piezas.forEach((p) => { soltar(p); p.classList.add('sin-transicion'); delete p.dataset.visto; });
+      void destino.offsetWidth;            // aplica el estado escondido antes de devolver la transición
+      piezas.forEach((p) => p.classList.remove('sin-transicion'));
+
       let listo = false;
-      const llegar = () => { if (listo) return; listo = true; window.removeEventListener('scrollend', llegar); mostrar(destino); };
+      const llegar = () => {
+        if (listo) return;
+        listo = true;
+        window.removeEventListener('scrollend', llegar);
+        piezas.forEach(esperar);
+      };
+      const inicio = window.scrollY;
       window.addEventListener('scrollend', llegar);
-      setTimeout(llegar, 1100);           // por si el navegador no avisa el fin del scroll
+      setTimeout(() => { if (Math.abs(window.scrollY - inicio) < 2) llegar(); }, 160);   // ya estaba en su lugar
+      setTimeout(llegar, 1200);            // por si el navegador no avisa el fin del desplazamiento
     };
+
+    window.addEventListener('scroll', alDesplazar, { passive: true });
     document.addEventListener('click', alTocar);
-    return () => { obs.disconnect(); document.removeEventListener('click', alTocar); };
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('scroll', alDesplazar);
+      document.removeEventListener('click', alTocar);
+    };
   }, [clave]);
 }
