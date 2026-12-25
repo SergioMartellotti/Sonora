@@ -3,7 +3,7 @@ import { usarDeslizar } from '../usarDeslizar.js';
 import { BotonWhatsapp, Flechas, unir } from './ui.jsx';
 
 // Visor de fotos: se abre encima de la página con las fotos de un trabajo o de un servicio.
-// Cualquier componente lo abre con abrirVisor({ titulo, texto, fotos, mensaje, inicio }). Las fotos son las de content.js.
+// Cualquier componente lo abre con abrirVisor({ titulo, texto, fotos, mensaje, accion, inicio }). Las fotos son las de content.js.
 // Se pasa de foto con las flechas, el teclado (← →), deslizando con el dedo o con las miniaturas. Esc lo cierra.
 export function abrirVisor(datos) {
   window.dispatchEvent(new CustomEvent('visor:abrir', { detail: datos }));
@@ -59,7 +59,7 @@ export default function Visor() {
                 </div>
               </>
             )}
-            <BotonWhatsapp texto="Consultar por algo así" mensaje={d.mensaje} />
+            <BotonWhatsapp texto={d.accion || 'Consultar por algo así'} mensaje={d.mensaje} />
           </div>
           <button type="button" className="visor__cerrar" onClick={cerrar} aria-label="Cerrar">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>

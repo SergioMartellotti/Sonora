@@ -2,11 +2,11 @@ import { proceso } from '../content.js';
 import { Encabezado, Foto, unir } from './ui.jsx';
 
 // Los tres pasos del trabajo, marcados sobre una regla de carpintero.
-export default function Proceso() {
+export default function Proceso({ principal }) {
   return (
     <section className="seccion fondo-papel" id="proceso" aria-labelledby="proceso-h">
       <div className="ancho">
-        <Encabezado id="proceso-h" titulo={proceso.titulo} />
+        <Encabezado principal={principal} id="proceso-h" titulo={proceso.titulo} />
         <div className="proceso">
           <ol className="pasos" role="list">
             {proceso.pasos.map((p, i) => (

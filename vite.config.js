@@ -2,5 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { paginaArmada } from './pagina-armada.js';
 
-// base './': las rutas quedan relativas, así anda en GitHub Pages (usuario.github.io/Sonora/) y también con dominio propio.
-export default defineConfig({ base: './', plugins: [react(), paginaArmada()] });
+// La versión publicada usa la carpeta /Sonora/ como base. Con dominio propio, cambiar a base: '/' y también SITIO, en src/paginas.js.
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? '/Sonora/' : '/',
+  plugins: [react(), paginaArmada()],
+}));

@@ -37,6 +37,11 @@
 </script>
 </head>
 <body>
+<script>
+  // Un botón tocado antes de que termine de cargar la página no responde: se lo recuerda para repetir el toque (ver App.jsx).
+  window.recordarToque = (e) => { window.tocado = e.target.closest('button'); };
+  addEventListener('click', window.recordarToque);
+</script>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>
 </body>

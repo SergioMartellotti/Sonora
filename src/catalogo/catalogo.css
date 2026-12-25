@@ -1,0 +1,60 @@
+/* El catálogo en hojas A4. Usa los colores, las letras y las placas de app.css. */
+@page { size: 210mm 297mm; margin: 0; }
+html { background: #8b8272; scroll-behavior: auto; }
+body { background: none; font-size: 9.4pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.hoja { position: relative; width: 210mm; height: 297mm; margin: 8mm auto; padding: 15mm 18mm 14mm; overflow: hidden; background: var(--papel); display: flex; flex-direction: column; break-after: page; }
+.hoja:last-child { break-after: auto; }
+@media print { html { background: none; } .hoja { margin: 0; } }
+
+.hoja .logo { color: var(--verde); }
+.hoja__arriba, .hoja__abajo { display: flex; justify-content: space-between; align-items: center; font-size: 8.6pt; }
+.hoja__arriba .arbol { width: 9.5mm; }
+.hoja__arriba .palabra { width: 23mm; margin: 0; }
+.hoja__abajo { margin-top: auto; }
+
+/* Tapa */
+.tapa { background: var(--crema); padding: 22mm 20mm 0; }
+.tapa .arbol { width: 17mm; }
+.tapa .palabra { width: 42mm; }
+.tapa .logo { gap: 4mm; }
+.tapa h1 { margin-top: 24mm; font-size: 47pt; line-height: 1.06; max-width: 8em; }
+.tapa > p { margin-top: 8mm; max-width: 118mm; font-size: 12.5pt; line-height: 1.55; }
+.tapa__foto { position: absolute; left: 20mm; right: 20mm; bottom: 24mm; height: 112mm; }
+.tapa__foto img { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: var(--canto); }
+.tapa__foto .copa { width: 142mm; left: 50%; translate: -50% 0; bottom: 27mm; color: #d8bd87; }
+
+/* Una línea: las placas arriba y los datos abajo */
+.cat-linea { flex: 1; padding-top: 7mm; }
+.cat-linea + .cat-linea { margin-top: 7mm; border-top: 1px solid var(--linea); }
+.hoja__arriba + .cat-linea { margin-top: 3mm; }
+.cat-linea__muestras { display: flex; gap: 2.2mm; }
+.cat-linea__muestras .muestra { flex: 1 1 0; }
+.cat-linea__muestras .muestra__placa { height: 51mm; }
+.cat-linea__muestras img { flex: 0 0 68mm; width: 68mm; height: 51mm; object-fit: cover; border-radius: var(--canto); }
+.cat-linea__muestras figcaption { margin-top: 1.6mm; font-size: 8.4pt; }
+.cat-linea__cuerpo { display: grid; grid-template-columns: 7fr 8fr; gap: 9mm; margin-top: 5.5mm; }
+.cat-linea h2 { font-size: 15.5pt; line-height: 1.25; letter-spacing: -.012em; }
+.cat-linea__perfil { margin: 1mm 0 2.4mm; font-weight: 650; color: var(--verde); }
+.cat-linea dl > div { display: grid; grid-template-columns: 21mm 1fr; padding: 1.5mm 0; border-top: 1px solid var(--linea); }
+.cat-linea dl > div:first-child { border: 0; padding-top: .6mm; }
+.cat-linea dt, .cat-contacto dt { font-weight: 650; }
+.cat-linea dt { color: var(--marron); }
+
+/* Última hoja */
+.cat-titulo { margin: 9mm 0 4mm; font-size: 19pt; }
+.cat-tabla { width: 100%; border-collapse: collapse; text-align: left; }
+.cat-tabla th, .cat-tabla td { padding: 1.9mm 4mm 1.9mm 0; border-bottom: 1px solid var(--linea); vertical-align: baseline; }
+.cat-tabla thead th { font-weight: 650; color: var(--marron); }
+.cat-tabla tbody th { width: 31%; font: 500 10pt/1.4 var(--serif); color: var(--marron); }
+.cat-tabla td:nth-child(2) { width: 32%; }
+.cat-pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; }
+.cat-pasos span { font-weight: 700; font-size: 13pt; color: var(--verde); }
+.cat-pasos h3 { font-size: 11pt; margin: .5mm 0 1.5mm; }
+.cat-contacto { position: relative; margin: 9mm -18mm 0; padding: 10mm 18mm; background: var(--verde-hondo); color: var(--crema); overflow: hidden; }
+.cat-contacto h2 { color: var(--ficha); font-size: 17pt; }
+.cat-contacto > :not(.copa) { position: relative; }
+.cat-contacto > p { margin: 1.5mm 0 7mm; }
+.cat-contacto dl { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 4mm 16mm; }
+/* las hojas entran enteras en la banda */
+.cat-contacto .copa { right: 18mm; bottom: 4mm; width: 62mm; color: #3d5630; }
+.cat-nota { margin-top: 5mm; font-size: 8.4pt; }

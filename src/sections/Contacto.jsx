@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react';
-import { contacto, marca, linkWhatsapp } from '../content.js';
-import { Encabezado, IconoWhatsapp } from './ui.jsx';
+import { contacto, hero, marca, linkWhatsapp } from '../content.js';
+import { Encabezado, Foto, IconoWhatsapp } from './ui.jsx';
+import Datos from './Datos.jsx';
 
 // Un formulario corto que arma el mensaje y abre WhatsApp. No guarda ni manda datos a ningún otro lado.
-export default function Contacto() {
+// Al lado, quién responde y las otras formas de contacto.
+export default function Contacto({ principal }) {
   const [datos, setDatos] = useState({ nombre: '', tipo: contacto.tipos[0], medidas: '', zona: '' });
   const [error, setError] = useState('');
   const nombre = useRef(null);
@@ -28,7 +30,7 @@ export default function Contacto() {
   return (
     <section className="seccion fondo-papel" id="contacto-form" aria-labelledby="contacto-h">
       <div className="ancho contacto">
-        <Encabezado id="contacto-h" titulo={contacto.titulo} bajada={contacto.bajada} />
+        <Encabezado principal={principal} id="contacto-h" titulo={contacto.titulo} bajada={contacto.bajada} />
         <form className="formulario entra" onSubmit={enviar} noValidate>
           <div className="campo">
             <label htmlFor="c-nombre">Nombre</label>
@@ -50,6 +52,14 @@ export default function Contacto() {
           </div>
           <button className="boton" type="submit"><IconoWhatsapp />{marca.accion}</button>
         </form>
+        <div className="contacto__otros entra">
+          <Foto f={hero.retrato} sizes="300px" />
+          <div>
+            <p className="contacto__nombre">{marca.persona}</p>
+            <p>{contacto.otros}</p>
+          </div>
+          <Datos />
+        </div>
       </div>
     </section>
   );

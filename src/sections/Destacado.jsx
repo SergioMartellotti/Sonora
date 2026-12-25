@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { destacado } from '../content.js';
+import { href } from '../rutas.js';
 import { usarDeslizar } from '../usarDeslizar.js';
 import { Encabezado, Flechas, Foto, Marco, unir } from './ui.jsx';
 import { abrirVisor } from './Visor.jsx';
 
 // Trabajo destacado: las fotos con la línea fina corrida, y la ficha con una banda verde que se monta encima.
 // Se pasa de un trabajo a otro con las flechas o, en el celular, deslizando las fotos.
-export default function Destacado() {
+export default function Destacado({ principal }) {
   const [i, setI] = useState(0);
   const total = destacado.items.length;
   const p = destacado.items[i];
@@ -20,7 +21,9 @@ export default function Destacado() {
   return (
     <section className="seccion fondo-papel" id="destacado" aria-labelledby="destacado-h">
       <div className="ancho">
-        <Encabezado id="destacado-h" titulo={destacado.titulo} />
+        <Encabezado principal={principal} id="destacado-h" titulo={destacado.titulo} className="encabezado--fila">
+          {!principal && <a className="enlace" href={href('trabajos')}>{destacado.todos}</a>}
+        </Encabezado>
         <div className="destacado">
           <Marco lado="izquierda" className="destacado__marco">
             <div className="entra-foto">

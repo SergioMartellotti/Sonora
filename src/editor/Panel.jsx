@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
+import { paginas } from '../paginas.js';
 import { secciones } from '../sections/registro.js';
 
-// Panel para elegir secciones. Se abre con el botón "Opciones" o con ?editar en la dirección.
+// Panel para elegir las secciones de la página que se está viendo. Se abre con el botón "Opciones" o con ?editar en la dirección.
 // Para la versión final del cliente, poné MOSTRAR_PANEL en false en App.jsx.
-export default function Panel({ config, acciones }) {
+export default function Panel({ pagina, config, acciones }) {
   const [abierto, setAbierto] = useState(false);
   const [copiado, setCopiado] = useState(false);
   useEffect(() => { if (new URLSearchParams(location.search).has('editar')) setAbierto(true); }, []);
+  const { orden, activas } = config.paginas[pagina];
 
   function copiar() {
     navigator.clipboard.writeText(JSON.stringify(config, null, 2)).then(() => {
@@ -25,23 +27,23 @@ export default function Panel({ config, acciones }) {
   return (
     <aside className="opciones" aria-label="Opciones de la página">
       <div className="opciones__cab">
-        <strong>Secciones de la página</strong>
+        <strong>Secciones de «{paginas[pagina].menu}»</strong>
         <button type="button" className="opciones__x" aria-label="Cerrar opciones" onClick={() => setAbierto(false)}>×</button>
       </div>
       <ol className="opciones__lista">
-        {config.orden.map((id, i) => {
+        {orden.map((id, i) => {
           const s = secciones[id];
-          const activa = s.fija || config.activas[id];
+          const activa = activas.includes(id);
           return (
             <li key={id} className={activa ? '' : 'is-apagada'}>
               <label>
-                <input type="checkbox" checked={activa} disabled={s.fija} onChange={() => acciones.alternar(id)} />
+                <input type="checkbox" checked={activa} disabled={s.fija} onChange={() => acciones.alternar(pagina, id)} />
                 <span>{s.nombre}</span>
               </label>
               {!s.fija && (
                 <span className="opciones__mover">
-                  <button type="button" aria-label={`Subir ${s.nombre}`} disabled={i <= 1} onClick={() => acciones.mover(id, -1)}>↑</button>
-                  <button type="button" aria-label={`Bajar ${s.nombre}`} disabled={i === config.orden.length - 1} onClick={() => acciones.mover(id, 1)}>↓</button>
+                  <button type="button" aria-label={`Subir ${s.nombre}`} disabled={i === 0 || secciones[orden[i - 1]].fija} onClick={() => acciones.mover(pagina, id, -1)}>↑</button>
+                  <button type="button" aria-label={`Bajar ${s.nombre}`} disabled={i === orden.length - 1} onClick={() => acciones.mover(pagina, id, 1)}>↓</button>
                 </span>
               )}
               {s.variantes && activa && (

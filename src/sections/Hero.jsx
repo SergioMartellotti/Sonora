@@ -1,4 +1,5 @@
 import { hero, marca } from '../content.js';
+import { href } from '../rutas.js';
 import { BotonWhatsapp, Foto, unir } from './ui.jsx';
 import { Copa } from './marca.jsx';
 
@@ -6,7 +7,7 @@ function Acciones() {
   return (
     <div className="portada__acciones">
       <BotonWhatsapp />
-      <a className="enlace" href="#trabajos">{hero.secundario}</a>
+      <a className="enlace" href={href('trabajos')}>{hero.secundario}</a>
     </div>
   );
 }
@@ -15,7 +16,7 @@ function Acciones() {
 function Firma() {
   return (
     <div className="portada__firma">
-      <Foto f={hero.retrato} sizes="76px" carga="eager" />
+      <Foto f={hero.retrato} sizes="(min-width: 760px) 270px, 220px" carga="eager" />
       <p><strong>{marca.persona}</strong>{hero.nota}</p>
     </div>
   );

@@ -1,14 +1,20 @@
 import { useEffect, useState } from 'react';
 import { configInicial, secciones } from '../sections/registro.js';
 
-const CLAVE = 'sonora-opciones';
+const CLAVE = 'sonora-paginas-2';          // cambiarla si se reordenan las páginas: lo guardado en cada navegador empieza de nuevo
 
 // Mezcla lo guardado con el catálogo actual, así una sección nueva aparece aunque haya algo guardado.
 function normalizar(c) {
-  const elegido = c.orden?.length ? c.orden : configInicial.orden;
+  const una = (id) => {
+    const de = configInicial.paginas[id], g = c.paginas?.[id];
+    if (!g?.orden) return de;
+    return {
+      orden: [...g.orden.filter((s) => de.orden.includes(s)), ...de.orden.filter((s) => !g.orden.includes(s))],
+      activas: de.orden.filter((s) => secciones[s].fija || (g.orden.includes(s) ? g.activas?.includes(s) : de.activas.includes(s))),
+    };
+  };
   return {
-    orden: [...elegido.filter((id) => secciones[id]), ...Object.keys(secciones).filter((id) => !elegido.includes(id))],
-    activas: { ...configInicial.activas, ...c.activas },
+    paginas: Object.fromEntries(Object.keys(configInicial.paginas).map((id) => [id, una(id)])),
     variantes: { ...configInicial.variantes, ...c.variantes },
   };
 }
@@ -36,16 +42,20 @@ export function usarConfig() {
     } catch { /* no se guarda */ }
   }, [config]);
 
+  const cambiar = (pagina, f) => setConfig((c) => ({ ...c, paginas: { ...c.paginas, [pagina]: { ...c.paginas[pagina], ...f(c.paginas[pagina]) } } }));
   const acciones = {
-    alternar: (id) => setConfig((c) => ({ ...c, activas: { ...c.activas, [id]: !c.activas[id] } })),
-    variante: (id, v) => setConfig((c) => ({ ...c, variantes: { ...c.variantes, [id]: v } })),
-    mover: (id, paso) => setConfig((c) => {
-      const orden = [...c.orden];
+    // Las activas quedan siempre en el orden del catálogo: si no, prender y apagar lo mismo contaría como un cambio.
+    alternar: (pagina, id) => cambiar(pagina, ({ activas }) => ({
+      activas: configInicial.paginas[pagina].orden.filter((s) => (s === id ? !activas.includes(s) : activas.includes(s))),
+    })),
+    mover: (pagina, id, paso) => cambiar(pagina, (p) => {
+      const orden = [...p.orden];
       const i = orden.indexOf(id), j = i + paso;
-      if (j < 1 || j >= orden.length || i < 1) return c;   // la portada queda primera
+      if (j < 0 || j >= orden.length || secciones[orden[i]].fija || secciones[orden[j]].fija) return p;   // la portada queda primera
       [orden[i], orden[j]] = [orden[j], orden[i]];
-      return { ...c, orden };
+      return { orden };
     }),
+    variante: (id, v) => setConfig((c) => ({ ...c, variantes: { ...c.variantes, [id]: v } })),
     reiniciar: () => setConfig(INICIAL),
     cargar: (c) => setConfig(normalizar(c)),
   };

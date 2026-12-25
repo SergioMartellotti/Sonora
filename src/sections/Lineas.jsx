@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { lineas } from '../content.js';
+import { flushSync } from 'react-dom';
+import { catalogo, lineas } from '../content.js';
+import { href, usarAncla } from '../rutas.js';
 import { usarMedia } from '../usarMedia.js';
-import { BotonWhatsapp, Encabezado, Foto } from './ui.jsx';
+import { BotonWhatsapp, Encabezado, Foto, IconoBajar } from './ui.jsx';
 import Muestra from './Muestra.jsx';
 
 // ['Alta resistencia', 'Ergonomía'] => 'Alta resistencia, ergonomía.'
@@ -35,16 +37,36 @@ function Ficha({ l }) {
 
 // Líneas de cocina del catálogo. En la compu, la lista a la izquierda y la ficha elegida a la derecha;
 // en el celular, cada ficha se abre debajo de su nombre.
-export default function Lineas() {
+export default function Lineas({ principal }) {
   const [elegida, setElegida] = useState(0);
+  const lista = useRef(null);
+  const Titulo = principal ? 'h2' : 'h3';
   const enCompu = usarMedia('(min-width: 960px)');
   const abierta = enCompu ? Math.max(elegida, 0) : elegida;   // en la compu siempre hay una a la vista
   const antes = useRef(null);
 
   const elegir = (k, e) => {
     antes.current = { boton: e.currentTarget, y: e.currentTarget.getBoundingClientRect().top };
-    setElegida(!enCompu && k === abierta ? -1 : k);
+    const nueva = !enCompu && k === abierta ? -1 : k;
+    setElegida(nueva);
+    // La dirección queda con la línea elegida, para poder compartirla.
+    history.replaceState(history.state, '', nueva < 0 ? location.pathname : `#${lineas.items[nueva].id}`);
   };
+  // Con un link a una línea, se abre y se lleva a la vista: en la compu el fichero entero, en el celular su renglón.
+  usarAncla((parte, llevar) => {
+    const k = lineas.items.findIndex((l) => l.id === parte);
+    if (k < 0) return;
+    const y = window.scrollY;
+    requestAnimationFrame(() => {
+      // Primero se abre y después se mide: en el celular, al cerrarse la de arriba, todo lo demás sube.
+      flushSync(() => setElegida(k));
+      const boton = lista.current?.children[k].querySelector('.linea');
+      if (!boton) return;
+      const destino = matchMedia('(min-width: 960px)').matches ? lista.current.closest('section') : boton;
+      if (llevar) destino.scrollIntoView({ behavior: 'instant' });
+      else window.scrollTo({ top: y, behavior: 'instant' });
+    });
+  });
   // En el celular, la ficha que se cierra más arriba correría la página: se compensa para que lo tocado no se mueva.
   useLayoutEffect(() => {
     if (!antes.current) return;
@@ -57,22 +79,28 @@ export default function Lineas() {
   return (
     <section className="seccion fondo-crema" id="lineas" aria-labelledby="lineas-h">
       <div className="ancho lineas">
-        <Encabezado id="lineas-h" titulo={lineas.titulo} bajada={lineas.bajada} />
-        <ul className="lineas__lista" role="list">
+        <Encabezado principal={principal} id="lineas-h" titulo={lineas.titulo} bajada={lineas.bajada} />
+        <ul className="lineas__lista" role="list" ref={lista}>
           {lineas.items.map((l, k) => (
             <li key={l.corto} className={k === abierta ? 'is-abierta' : ''}>
-              <h3>
+              <Titulo className="linea__titulo">
                 <button type="button" className="linea" id={`linea-b${k}`} aria-expanded={k === abierta} aria-controls={`linea-${k}`}
                   onClick={(e) => elegir(k, e)}>
                   <span className="linea__corto">{l.corto}</span>
                   <span className="linea__perfil">{l.perfil}</span>
                 </button>
-              </h3>
+              </Titulo>
               <div className="linea__ficha" id={`linea-${k}`} role="region" aria-labelledby={`linea-b${k}`}><Ficha l={l} /></div>
             </li>
           ))}
         </ul>
-        <p className="lineas__nota">{lineas.nota}</p>
+        <div className="lineas__pie">
+          <p>{lineas.nota}</p>
+          {/* en su página, el catálogo para llevarse; en el inicio, el link a su página */}
+          {principal
+            ? <a className="enlace" href={catalogo.archivo} download><IconoBajar />{catalogo.accion}</a>
+            : <a className="enlace" href={href('cocinas')}>{lineas.mas}</a>}
+        </div>
       </div>
     </section>
   );

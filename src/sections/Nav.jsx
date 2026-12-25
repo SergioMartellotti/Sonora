@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { marca } from '../content.js';
-import { usarSeccionActual } from '../seccionActual.js';
+import { paginas } from '../paginas.js';
+import { href } from '../rutas.js';
 import { Logo } from './marca.jsx';
 import { BotonWhatsapp } from './ui.jsx';
 
-export default function Nav({ links }) {
+export default function Nav({ pagina }) {
   const [abierto, setAbierto] = useState(false);
   const barra = useRef(null);
   const boton = useRef(null);
-  const actual = usarSeccionActual(links.map((l) => l.id).join());
 
   // El menú del celular se cierra con Esc o tocando afuera.
   useEffect(() => {
@@ -19,17 +19,18 @@ export default function Nav({ links }) {
     document.addEventListener('pointerdown', afuera);
     return () => { document.removeEventListener('keydown', tecla); document.removeEventListener('pointerdown', afuera); };
   }, [abierto]);
+  useEffect(() => setAbierto(false), [pagina]);
 
   return (
-    <header className={`barra ${abierto ? 'is-abierta' : ''} ${links.length > 8 ? 'barra--larga' : ''}`} ref={barra}>
+    <header className={`barra barra--${pagina} ${abierto ? 'is-abierta' : ''}`} ref={barra}>
       <div className="ancho barra__fila">
-        <a className="barra__logo" href="#top" aria-label={`${marca.nombre}, volver al inicio`}><Logo /></a>
-        <nav className="barra__menu" id="menu" aria-label="Secciones">
+        <a className="barra__logo" href={href('inicio')} aria-label={`${marca.nombre}, ir al inicio`}><Logo /></a>
+        <nav className="barra__menu" id="menu" aria-label="Páginas">
           <ul role="list">
-            {links.map((l) => (
-              <li key={l.id}>
-                <a className="barra__link" href={`#${l.id}`} aria-current={actual === l.id ? 'location' : undefined}
-                  onClick={() => setAbierto(false)}>{l.texto}</a>
+            {Object.entries(paginas).map(([id, p]) => (
+              <li key={id}>
+                <a className="barra__link" href={href(id)} aria-current={pagina === id ? 'page' : undefined}
+                  onClick={() => setAbierto(false)}>{p.menu}</a>
               </li>
             ))}
           </ul>
